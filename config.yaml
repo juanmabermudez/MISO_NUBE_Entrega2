@@ -10,21 +10,21 @@ team:
       - user: df.cruza
         percentage: 25
 board: https://github.com/orgs/MISW-4301-Desarrollo-Apps-en-la-Nube/projects/316/views/1
-docs: <link al github pages del equipo>
+docs: https://github.com/MISW-4301-Desarrollo-Apps-en-la-Nube/202611-grupo9-proyecto/deployments/github-pages
 users_app:
-  folder: <nombre de la carpeta donde está la aplicación de usuarios>
+  folder: users_app
   image_name: <nombre de la imagen de la aplicación de usuarios, mismo que el nombre en el archivo de despliegue de k8s>
   image_tag: <tag de la imagen de la aplicación de usuarios, por ejemplo: latest, v1.0.0. Debe ser el mismo que el tag en el archivo de despliegue de k8s>
   authors:
-    - <usuario uniandes>
+    - c.riosp
 posts_app:
-  folder: <nombre de la carpeta donde está la aplicación de publicaciones>
+  folder: posts_app
   image_name: <nombre de la imagen de la aplicación de publicaciones, mismo que el nombre en el archivo de despliegue de k8s>
   image_tag: <tag de la imagen de la aplicación de publicaciones, por ejemplo: latest, v1.0.0. Debe ser el mismo que el tag en el archivo de despliegue de k8s>
   authors:
-    - <usuario uniandes>
+    - jm.bermudezv1
 offers_app:
-  folder: <nombre de la carpeta donde está la aplicación de ofertas>
+  folder: offers_app
   image_name: <nombre de la imagen de la aplicación de ofertas, mismo que el nombre en el archivo de despliegue de k8s>
   image_tag: <tag de la imagen de la aplicación de ofertas, por ejemplo: latest, v1.0.0. Debe ser el mismo que el tag en el archivo de despliegue de k8s>
   authors:
