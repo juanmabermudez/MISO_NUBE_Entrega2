@@ -37,7 +37,7 @@ services:
       timeout: 30s
       retries: 5
     ports:
-      - "5435:5432"
+      - "5432:5432"
     networks:
       - route_net
 
