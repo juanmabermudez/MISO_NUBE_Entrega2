@@ -1,0 +1,33 @@
+[tool.poetry]
+name = "posts_app"
+version = "1.0.0"
+description = "Servicio de publicaciones (posts)."
+authors = [
+  "Equipo Proyecto"
+]
+license = "MIT"
+readme = "README.md"
+package-mode = false
+packages = [{include = "*", from = "src"}]
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.poetry.dependencies]
+python = "~3.11"
+flask = "~3.0.3"
+sqlalchemy = "~2.0.30"
+psycopg2-binary = "~2.9.9"
+python-dotenv = "~1.0.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "~8.4.0"
+pytest-cov = "~6.1.1"
+
+[tool.pytest.ini_options]
+python_files = "test_*.py"
+pythonpath = "src"
+testpaths = [
+  "tests"
+]
