@@ -1,9 +1,9 @@
 team:
    name: Grupo 9
    members:
-      - user: <usuario uniandes>
-        percentage: 25
       - user: c.riosp
+        percentage: 25
+      - user: jm.bermudezv1
         percentage: 25
       - user: s.moraf
         percentage: 25
