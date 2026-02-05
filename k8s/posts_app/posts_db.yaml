@@ -1,0 +1,107 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: posts-db-pv
+  namespace: default
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  hostPath:
+    path: /data/posts-db
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: posts-db-pvc
+  namespace: default
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: posts-db-config
+  namespace: default
+data:
+  POSTGRES_USER: postgres
+  POSTGRES_PASSWORD: postgres
+  POSTGRES_DB: posts_db
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: posts-db
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: posts-db
+  template:
+    metadata:
+      labels:
+        app: posts-db
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:15-alpine
+          ports:
+            - containerPort: 5432
+          envFrom:
+            - configMapRef:
+                name: posts-db-config
+          volumeMounts:
+            - name: posts-db-storage
+              mountPath: /var/lib/postgresql/data
+          livenessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - pg_isready -U postgres
+            initialDelaySeconds: 10
+            periodSeconds: 5
+      volumes:
+        - name: posts-db-storage
+          persistentVolumeClaim:
+            claimName: posts-db-pvc
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: posts-db-service
+  namespace: default
+spec:
+  type: ClusterIP
+  selector:
+    app: posts-db
+  ports:
+    - protocol: TCP
+      port: 5432
+      targetPort: 5432
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: posts-db-policy
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: posts-db
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: posts-app
+      ports:
+        - protocol: TCP
+          port: 5432
