@@ -16,13 +16,13 @@ users_app:
   image_name: <nombre de la imagen de la aplicación de usuarios, mismo que el nombre en el archivo de despliegue de k8s>
   image_tag: <tag de la imagen de la aplicación de usuarios, por ejemplo: latest, v1.0.0. Debe ser el mismo que el tag en el archivo de despliegue de k8s>
   authors:
-    - c.riosp
+    - jm.bermudezv1
 posts_app:
   folder: posts_app
-  image_name: <nombre de la imagen de la aplicación de publicaciones, mismo que el nombre en el archivo de despliegue de k8s>
-  image_tag: <tag de la imagen de la aplicación de publicaciones, por ejemplo: latest, v1.0.0. Debe ser el mismo que el tag en el archivo de despliegue de k8s>
+  image_name: posts-app
+  image_tag: latest
   authors:
-    - jm.bermudezv1
+    - c.riosp
 offers_app:
   folder: offers_app
   image_name: <nombre de la imagen de la aplicación de ofertas, mismo que el nombre en el archivo de despliegue de k8s>

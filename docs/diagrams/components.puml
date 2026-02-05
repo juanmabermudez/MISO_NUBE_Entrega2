@@ -1,0 +1,40 @@
+@startuml posts_app_functional_view
+!theme amiga
+title Vista Funcional
+
+actor User
+
+legend left
+  **Convenciones**
+  <&person> Usuario
+  ⬡ Componente
+  <&arrow-right> Comunicación externa
+  ▭ Frame
+end legend
+
+package "env" {
+  component "users_app" as users
+  database "users_db" as users_db
+
+  component "posts_app" as posts
+  database "posts_db" as posts_db
+
+  component "offers_app" as offers
+  database "offers_db" as offers_db
+
+  component "routes_app" as routes
+  database "routes_db" as routes_db
+}
+
+User --> users
+User --> posts
+User --> offers
+User --> routes
+ 
+
+users --> users_db
+posts --> posts_db
+offers --> offers_db
+routes --> routes_db
+
+@enduml
