@@ -1,33 +1,44 @@
 version: '3.8'
 
 services:
-  db:
+  offers-db:
     image: postgres:16
     environment:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
-    volumes:
-      - postgres_data:/var/lib/postgresql/data
+    # Recomendación: NO expongas 5432 al host si vas a correr varios servicios a la vez.
+    # Si de verdad lo necesitas, usa un puerto distinto en el host (ej: "5434:5432").
     ports:
-      - "5432:5432"
-
-  web:
-    build: .
-    command: flask run --host=0.0.0.0 --port=3003
+      - "5434:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
     volumes:
-      - .:/app
+      - offers_postgres_data:/var/lib/postgresql/data
+
+  offers-app:
+    build: .
+    command: pipenv run flask run --host=0.0.0.0 --port=3003
     ports:
       - "3003:3003"
     environment:
+      FLASK_APP: src/main.py
       FLASK_ENV: development
+      PYTHONPATH: src
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
-      DB_HOST: db
-      DB_PORT: 5432
+      DB_HOST: offers-db
+      DB_PORT: "5432"
       DB_NAME: ${DB_NAME}
     depends_on:
-      - db
+      offers-db:
+        condition: service_healthy
+    volumes:
+      # Para hot-reload, monta solo el código
+      - ./src:/app/src
 
 volumes:
-  postgres_data:
+  offers_postgres_data:
