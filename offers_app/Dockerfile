@@ -1,29 +1,19 @@
-# Utiliza la imagen oficial de Python
-FROM python:3.9-slim
+FROM python:3.11-slim
 
-# Establece el directorio de trabajo
 WORKDIR /app
 
-# Instalar dependencias
 RUN apt-get update && \
-    apt-get install -y libpq-dev gcc && \
-    apt-get clean
+    apt-get install -y gcc libpq-dev && \
+    apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Copia el Pipfile al contenedor
 COPY Pipfile ./
+RUN pip install --no-cache-dir pipenv && pipenv lock && pipenv install --system --deploy
 
-# Instala pipenv y las dependencias del proyecto
-RUN pip install pipenv && pipenv lock && pipenv install --system --deploy
-
-# Copia todo el código del proyecto al contenedor
 COPY . .
 
-# Expone el puerto que utilizará Flask
 EXPOSE 3003
 
-# Define las variables de entorno para Flask
 ENV FLASK_APP=src/main.py
-ENV FLASK_ENV=development
+ENV PYTHONPATH=src
 
-# Comando para iniciar la aplicación Flask
-CMD ["flask", "run", "--host=0.0.0.0", "--port=3003"]
+CMD ["pipenv", "run", "flask", "run", "--host=0.0.0.0", "--port=3003"]
