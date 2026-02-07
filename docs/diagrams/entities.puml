@@ -37,7 +37,7 @@ entity "posts" as posts {
   * createdAt: datetime
 }
 
-entity "Offer" as Offer {
+entity "offers" as offers {
   * id: uuid
   * postId: uuid
   * userId: uuid
