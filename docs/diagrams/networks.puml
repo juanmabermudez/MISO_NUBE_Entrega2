@@ -9,12 +9,15 @@ package "env" {
   component "posts_app" as posts
   component "offers-app" as offers_dash
   component "offers_app" as offers
+  component "routes-app" as routes_dash
   component "routes_app" as routes
 }
 
 users_dash .. users
 users .. posts_dash
-users .. posts
+users .. posts_dash
+users .. offers
+users .. routes_dash
 users .. offers
 users .. routes
 
