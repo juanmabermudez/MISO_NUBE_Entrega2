@@ -9,6 +9,7 @@ frame "cluster" {
 
   component "posts-app" as posts_dash
   component "posts_app" as posts
+  component "posts-app-service" as posts_app_service
 
   component "offers-app" as offers_dash
   component "offers_app" as offers

@@ -17,6 +17,7 @@ package "env" {
   component "offers-app-service" as offers_service
   component "offers_app" as offers
   component "offers_db" as offers_db
+  component "offers-db" as offers_db_dash
   component "routes-app" as routes_dash
   component "routes-app-service" as routes_service
   component "routes_app" as routes
