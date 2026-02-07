@@ -2,7 +2,7 @@
 !theme amiga
 title Vista de Información - Entidades
 
-entity "User" as User {
+entity "users" as users {
   * id: uuid
   * username: string
   * email: string
@@ -48,7 +48,7 @@ entity "Offer" as Offer {
   * createdAt: datetime
 }
 
-User ||--o{ Post : "owns"
+users ||--o{ Post : "owns"
 Post ||--o{ Offer : "receives"
 Route ||--o{ Post : "has"
 

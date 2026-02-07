@@ -6,6 +6,7 @@ frame "cluster" {
   component "users-app" as users_dash
   component "users_app" as users_underscore
 
+  component "posts-app" as posts_dash
   component "posts_app" as posts
   component "offers_app" as offers
   component "routes_app" as routes
@@ -18,6 +19,7 @@ frame "cluster" {
 
 users_dash --> users_db
 users_underscore --> users_db
+posts_dash --> posts_db
 posts --> posts_db
 offers --> offers_db
 routes --> routes_db
