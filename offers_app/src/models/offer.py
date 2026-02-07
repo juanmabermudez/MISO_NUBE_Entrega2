@@ -11,7 +11,6 @@ ALLOWED_SIZES = {"LARGE", "MEDIUM", "SMALL"}
 
 
 def utc_now_no_microseconds() -> datetime:
-    # Usado en tests
     return datetime.now(timezone.utc).replace(microsecond=0)
 
 
@@ -34,7 +33,6 @@ class Offer(Base):
     createdAt = Column(DateTime(timezone=True), nullable=False, default=utc_now_no_microseconds)
 
     def to_dict(self) -> dict:
-        # Usado en el /offers GET
         return {
             "id": str(self.id),
             "postId": str(self.postId),
@@ -47,7 +45,6 @@ class Offer(Base):
         }
 
     def to_created_response(self) -> dict:
-        # Usado en el /offers POST
         return {
             "id": str(self.id),
             "userId": str(self.userId),
