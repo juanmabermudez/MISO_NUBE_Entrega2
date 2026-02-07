@@ -1,12 +1,12 @@
 from flask import Flask, jsonify
 from errors.errors import HttpError
-from routes.offers import offers_blueprint
+from routes.offers import router
 from models.offer import Base
 from session import engine
 
 app = Flask(__name__)
 
-app.register_blueprint(offers_blueprint)
+app.register_blueprint(router)
 
 Base.metadata.create_all(engine)
 

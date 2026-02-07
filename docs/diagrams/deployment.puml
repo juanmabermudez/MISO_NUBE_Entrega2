@@ -1,0 +1,79 @@
+@startuml
+title Vista de despliegue - Kubernetes (Minikube) en namespace default
+skinparam componentStyle rectangle
+
+actor "User" as user
+
+node "K8s Cluster (Minikube)\nnamespace: default" as k8s {
+
+  ' === USERS ===
+  node "users-app pod" as users_app_pod {
+    component "users_app" as users_app
+  }
+  node "users-db pod" as users_db_pod {
+    database "users_db" as users_db
+    artifact "users-db-volumen\n(emptyDir)" as users_vol
+    users_db -- users_vol
+  }
+  rectangle "users-app-service" as users_app_svc
+  rectangle "users-db-service" as users_db_svc
+
+  users_app_svc --> users_app_pod
+  users_db_svc --> users_db_pod
+  users_app --> users_db_svc : TCP 5432
+
+  ' === POSTS ===
+  node "posts-app pod" as posts_app_pod {
+    component "posts_app" as posts_app
+  }
+  node "posts-db pod" as posts_db_pod {
+    database "posts_db" as posts_db
+    artifact "posts-db-volumen\n(emptyDir)" as posts_vol
+    posts_db -- posts_vol
+  }
+  rectangle "posts-app-service" as posts_app_svc
+  rectangle "posts-db-service" as posts_db_svc
+
+  posts_app_svc --> posts_app_pod
+  posts_db_svc --> posts_db_pod
+  posts_app --> posts_db_svc : TCP 5432
+
+  ' === OFFERS ===
+  node "offers-app pod" as offers_app_pod {
+    component "offers_app" as offers_app
+  }
+  node "offers-db pod" as offers_db_pod {
+    database "offers_db" as offers_db
+    artifact "offers-db-volumen\n(emptyDir)" as offers_vol
+    offers_db -- offers_vol
+  }
+  rectangle "offers-app-service" as offers_app_svc
+  rectangle "offers-db-service" as offers_db_svc
+
+  offers_app_svc --> offers_app_pod
+  offers_db_svc --> offers_db_pod
+  offers_app --> offers_db_svc : TCP 5432
+
+  ' === ROUTES ===
+  node "routes-app pod" as routes_app_pod {
+    component "routes_app" as routes_app
+  }
+  node "routes-db pod" as routes_db_pod {
+    database "routes_db" as routes_db
+    artifact "routes-db-volumen\n(emptyDir)" as routes_vol
+    routes_db -- routes_vol
+  }
+  rectangle "routes-app-service" as routes_app_svc
+  rectangle "routes-db-service" as routes_db_svc
+
+  routes_app_svc --> routes_app_pod
+  routes_db_svc --> routes_db_pod
+  routes_app --> routes_db_svc : TCP 5432
+}
+
+user ..> users_app_svc : HTTP
+user ..> posts_app_svc : HTTP
+user ..> offers_app_svc : HTTP
+user ..> routes_app_svc : HTTP
+
+@enduml

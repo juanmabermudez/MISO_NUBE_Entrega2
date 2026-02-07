@@ -1,0 +1,61 @@
+@startuml
+title Vista de información - Modelo de entidades
+
+hide circle
+skinparam classAttributeIconSize 0
+
+class User {
+  +id: string (uuid)
+  +username: string
+  +email: string
+  +phoneNumber: string (optional)
+  +dni: string (optional)
+  +fullName: string (optional)
+  +password: string
+  +salt: string
+  +token: string
+  +status: string (POR_VERIFICAR|NO_VERIFICADO|VERIFICADO)
+  +expireAt: datetime
+  +createdAt: datetime
+  +updatedAt: datetime
+}
+
+class Route {
+  +id: string (uuid)
+  +flightId: string (unique)
+  +sourceAirportCode: string
+  +sourceCountry: string
+  +destinyAirportCode: string
+  +destinyCountry: string
+  +bagCost: int
+  +plannedStartDate: datetime
+  +plannedEndDate: datetime
+  +createdAt: datetime
+  +updatedAt: datetime
+}
+
+class Post {
+  +id: string (uuid)
+  +routeId: string (uuid)
+  +userId: string (uuid)
+  +expireAt: datetime
+  +createdAt: datetime
+}
+
+class Offer {
+  +id: string (uuid)
+  +postId: string (uuid)
+  +userId: string (uuid)
+  +description: string (max 140)
+  +size: string (LARGE|MEDIUM|SMALL)
+  +fragile: boolean
+  +offer: number
+  +createdAt: datetime
+}
+
+User "1" -- "0..*" Post : userId
+User "1" -- "0..*" Offer : userId
+Route "1" -- "0..*" Post : routeId
+Post "1" -- "0..*" Offer : postId
+
+@enduml
