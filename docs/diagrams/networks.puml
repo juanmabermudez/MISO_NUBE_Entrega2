@@ -7,6 +7,7 @@ package "env" {
   component "users-app-service" as users_service
   component "users_app" as users
   component "users_db" as users_db
+  component "users-db" as users_db_dash
   component "posts-app" as posts_dash
   component "posts-app-service" as posts_service
   component "posts_app" as posts
