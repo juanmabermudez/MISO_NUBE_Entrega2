@@ -21,6 +21,7 @@ frame "cluster" {
   database "offers_db" as offers_db
   component "offers-db" as offers_db_dash
   database "routes_db" as routes_db
+  component "routes-db" as routes_db_dash
 }
 
 users_dash --> users_db
