@@ -22,6 +22,7 @@ frame "cluster" {
   component "posts-db-service" as posts_db_service
   database "offers_db" as offers_db
   component "offers-db" as offers_db_dash
+  component "offers-db-service" as offers_db_service
   database "routes_db" as routes_db
   component "routes-db" as routes_db_dash
 }
