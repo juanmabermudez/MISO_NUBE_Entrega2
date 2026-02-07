@@ -10,6 +10,7 @@ package "env" {
   component "posts-app" as posts_dash
   component "posts-app-service" as posts_service
   component "posts_app" as posts
+  component "posts_db" as posts_db
   component "offers-app" as offers_dash
   component "offers-app-service" as offers_service
   component "offers_app" as offers
