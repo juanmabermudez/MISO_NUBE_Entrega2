@@ -1,0 +1,35 @@
+services:
+  users_db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: users_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - users_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  users_app:
+    build: .
+    environment:
+      DB_USER: postgres
+      DB_PASSWORD: password
+      DB_HOST: users_db
+      DB_PORT: 5432
+      DB_NAME: users_db
+    ports:
+      - "3001:3001"
+    depends_on:
+      users_db:
+        condition: service_healthy
+    volumes:
+      - .:/app
+
+volumes:
+  users_db_data:

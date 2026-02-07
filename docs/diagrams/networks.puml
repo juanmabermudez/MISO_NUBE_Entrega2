@@ -1,0 +1,41 @@
+@startuml network_view
+!theme amiga
+title Vista de Red
+
+package "env" {
+  component "users-app" as users_dash
+  component "users-app-service" as users_service
+  component "users_app" as users
+  component "users_db" as users_db
+  component "users-db" as users_db_dash
+  component "users-db-service" as users_db_service
+  component "posts-app" as posts_dash
+  component "posts-app-service" as posts_service
+  component "posts_app" as posts
+  component "posts_db" as posts_db
+  component "posts-db" as posts_db_dash
+  component "posts-db-service" as posts_db_service
+  component "offers-app" as offers_dash
+  component "offers-app-service" as offers_service
+  component "offers_app" as offers
+  component "offers_db" as offers_db
+  component "offers-db" as offers_db_dash
+  component "offers-db-service" as offers_db_service
+  component "routes-app" as routes_dash
+  component "routes-app-service" as routes_service
+  component "routes_app" as routes
+  component "routes_db" as routes_db
+  component "routes-db" as routes_db_dash
+  component "routes-db-service" as routes_db_service
+}
+
+users_dash .. users_service
+users_service .. users
+posts_dash .. posts_service
+posts_service .. posts_dash
+offers_dash .. offers_service
+offers_service .. off_service
+routes_service .. routesers
+routes_dash .. routes
+
+@enduml
