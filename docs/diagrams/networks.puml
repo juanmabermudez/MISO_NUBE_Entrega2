@@ -7,6 +7,7 @@ package "env" {
   component "users-app-service" as users_service
   component "users_app" as users
   component "posts-app" as posts_dash
+  component "posts-app-service" as posts_service
   component "posts_app" as posts
   component "offers-app" as offers_dash
   component "offers_app" as offers
@@ -16,7 +17,8 @@ package "env" {
 
 users_dash .. users_service
 users_service .. users
-users .. posts_dash
+posts_dash .. posts_service
+posts_service .. posts_dash
 users .. posts
 users .. offers_dash
 users .. offers

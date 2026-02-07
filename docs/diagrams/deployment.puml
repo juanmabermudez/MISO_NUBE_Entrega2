@@ -15,7 +15,7 @@ frame "cluster" {
   component "routes_app" as routes_underscore
 
   database "users_db" as users_db
-  database "users-db" as users_db_dash
+  component "users-db" as users_db_dash
   database "posts_db" as posts_db
   database "posts_db" as posts_db
   database "offers_db" as offers_db
