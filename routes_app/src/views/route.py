@@ -165,3 +165,21 @@ class CountView(Resource):
             return "No hay token en la solicitud", 403
         
         count = Route.query.count()
+
+
+class FlightView(Resource):
+    def get(self, flight_id):
+        if not validate_token_exists(request.headers):
+            return "El token no es valido o esta vencido", 401
+        if not validate_valid_token(request.headers):
+            return "No hay token en la solicitud", 403
+        
+        if flight_id is None:
+            routes = Route.query.all()
+        else:
+            routes = Route.query.filter_by(flightId=flight_id).all()
+
+        if not routes:
+            return "", 404
+        
+        return [route_schema.dump(rt) for rt in routes], 200

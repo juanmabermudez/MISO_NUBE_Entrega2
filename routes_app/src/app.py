@@ -1,7 +1,7 @@
 from flask_restful import Api
 from sqlalchemy import DDL
 from routes_app.src.models.models import db
-from routes_app.src.views.route import RoutesView, RouteView, CountView
+from routes_app.src.views.route import RoutesView, RouteView, CountView, FlightView
 from routes_app.src.views.ping import PingView
 from routes_app.src.views.db_reset import DBResetView
 from flask import Flask
@@ -33,7 +33,7 @@ def create_flask_app(db_dir='postgresql://admin:admin@routes_db:5432/routes_db')
     
     api = Api(app, prefix='/routes')
     api.add_resource(RoutesView,'')
-    api.add_resource(RouteView,'?flight=<string:flightId>') #TODO: implementar en routesview
+    api.add_resource(FlightView,'?flight=<string:flightId>') 
     api.add_resource(RouteView, '/<string:route_id>')
     api.add_resource(CountView, '/count')
     api.add_resource(PingView, '/ping')
