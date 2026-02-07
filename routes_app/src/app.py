@@ -39,12 +39,11 @@ def create_flask_app(db_dir='postgresql://admin:admin@routes_db:5432/routes_db')
     api.add_resource(PingView, '/ping')
     api.add_resource(DBResetView, '/reset')
 
+    return app
 
 
 
-
-
-if __name__ == 'main':
+if __name__ == '__main__':
     db_dir = get_database_url()
     print(db_dir)
     app = create_flask_app(db_dir)
