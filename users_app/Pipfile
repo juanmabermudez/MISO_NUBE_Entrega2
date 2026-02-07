@@ -1,0 +1,17 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+sqlalchemy = "*"
+flask = "*"
+marshmallow = "*"
+psycopg2 = "*"
+python-abc = "*"
+httmock = "*"
+python-dotenv = "*"
+pytest = "~=7.4.4"
+pytest-cov = "~=4.0.0"
+pytest-mock = "~=3.10.0"
+pytest-env = "~=0.8.1"
