@@ -5,29 +5,29 @@ from controllers.get_offer import GetOffer
 from controllers.count_offers import CountOffers
 from controllers.list_offers import ListOffers
 from controllers.reset_offers import ResetOffers
-from session import Session
+from src.db import get_session_factory
 
 
 def build_create_offer_controller() -> CreateOffer:
-    repo = OfferRepository(Session)
+    repo = OfferRepository(get_session_factory())
     return CreateOffer(repo)
 
 def buildGetOfferController() -> GetOffer:
-    repo = OfferRepository(Session)
+    repo = OfferRepository(get_session_factory())
     return GetOffer(repo)
 
 def buildDeleteOfferController():
-    repo = OfferRepository(Session)
+    repo = OfferRepository(get_session_factory())
     return DeleteOffer(repo)
 
 def buildCountOffersController():
-    repo = OfferRepository(Session)
+    repo = OfferRepository(get_session_factory())
     return CountOffers(repo)
 
 def buildResetOffersController():
-    repo = OfferRepository(Session)
+    repo = OfferRepository(get_session_factory())
     return ResetOffers(repo)
 
 def buildListOffersController():
-    repo = OfferRepository(Session)
+    repo = OfferRepository(get_session_factory())
     return ListOffers(repo)
