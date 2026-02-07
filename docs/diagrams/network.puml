@@ -1,0 +1,79 @@
+@startuml
+title Vista de despliegue - Minikube (NodePort, Services, Pods, DBs)
+
+' Layout más "en columnas"
+left to right direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam defaultTextAlignment center
+
+cloud "Internet" as internet
+
+rectangle "K8s" as k8s {
+  rectangle "Node" as node {
+
+    ' ===== USERS COLUMN =====
+    rectangle "users-network" as users_net {
+      rectangle "NodePort: 30000" as users_np
+      rectangle "users-app-service\nPort: 80" as users_app_svc
+      rectangle "pod\nusers_app\nPort: xxxx" as users_app_pod
+      rectangle "users-db-service\nPort: 5432" as users_db_svc
+      rectangle "pod\nusers_db\nPort: 5432" as users_db_pod
+
+      users_np --> users_app_svc
+      users_app_svc --> users_app_pod
+      users_app_pod --> users_db_svc
+      users_db_svc --> users_db_pod
+    }
+
+    ' ===== POSTS COLUMN =====
+    rectangle "posts-network" as posts_net {
+      rectangle "NodePort: 30001" as posts_np
+      rectangle "posts-app-service\nPort: 80" as posts_app_svc
+      rectangle "pod\nposts_app\nPort: xxxx" as posts_app_pod
+      rectangle "posts-db-service\nPort: 5432" as posts_db_svc
+      rectangle "pod\nposts_db\nPort: 5432" as posts_db_pod
+
+      posts_np --> posts_app_svc
+      posts_app_svc --> posts_app_pod
+      posts_app_pod --> posts_db_svc
+      posts_db_svc --> posts_db_pod
+    }
+
+    ' ===== ROUTES COLUMN =====
+    rectangle "routes-network" as routes_net {
+      rectangle "NodePort: 30002" as routes_np
+      rectangle "routes-app-service\nPort: 80" as routes_app_svc
+      rectangle "pod\nroutes_app\nPort: xxxx" as routes_app_pod
+      rectangle "routes-db-service\nPort: 5432" as routes_db_svc
+      rectangle "pod\nroutes_db\nPort: 5432" as routes_db_pod
+
+      routes_np --> routes_app_svc
+      routes_app_svc --> routes_app_pod
+      routes_app_pod --> routes_db_svc
+      routes_db_svc --> routes_db_pod
+    }
+
+    ' ===== OFFERS COLUMN =====
+    rectangle "offers-network" as offers_net {
+      rectangle "NodePort: 30003" as offers_np
+      rectangle "offers-app-service\nPort: 80" as offers_app_svc
+      rectangle "pod\noffers_app\nPort: xxxx" as offers_app_pod
+      rectangle "offers-db-service\nPort: 5432" as offers_db_svc
+      rectangle "pod\noffers_db\nPort: 5432" as offers_db_pod
+
+      offers_np --> offers_app_svc
+      offers_app_svc --> offers_app_pod
+      offers_app_pod --> offers_db_svc
+      offers_db_svc --> offers_db_pod
+    }
+  }
+}
+
+' Flechas externas (como en la imagen: Internet a cada NodePort)
+internet ..> users_np
+internet ..> posts_np
+internet ..> routes_np
+internet ..> offers_np
+
+@enduml
