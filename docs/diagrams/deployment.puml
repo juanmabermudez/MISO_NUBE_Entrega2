@@ -17,7 +17,7 @@ frame "cluster" {
   database "users_db" as users_db
   component "users-db" as users_db_dash
   database "posts_db" as posts_db
-  database "posts_db" as posts_db
+  component "posts-db" as posts_db_dash
   database "offers_db" as offers_db
   database "routes_db" as routes_db
 }
