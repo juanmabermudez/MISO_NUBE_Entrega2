@@ -1,0 +1,25 @@
+@startuml deployment_view
+!theme amiga
+title Vista de Despliegue
+
+frame "cluster" {
+  component "users-app" as users_dash
+  component "users_app" as users_underscore
+
+  component "posts_app" as posts
+  component "offers_app" as offers
+  component "routes_app" as routes
+
+  database "users_db" as users_db
+  database "posts_db" as posts_db
+  database "offers_db" as offers_db
+  database "routes_db" as routes_db
+}
+
+users_dash --> users_db
+users_underscore --> users_db
+posts --> posts_db
+offers --> offers_db
+routes --> routes_db
+
+@enduml

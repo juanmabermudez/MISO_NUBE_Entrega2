@@ -1,0 +1,16 @@
+@startuml network_view
+!theme amiga
+title Vista de Red
+
+package "env" {
+  component "users_app" as users
+  component "posts_app" as posts
+  component "offers_app" as offers
+  component "routes_app" as routes
+}
+
+users .. posts
+users .. offers
+users .. routes
+
+@enduml
