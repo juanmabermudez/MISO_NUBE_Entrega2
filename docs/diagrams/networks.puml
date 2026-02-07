@@ -7,7 +7,8 @@ package "env" {
   component "users_app" as users
   component "posts-app" as posts_dash
   component "posts_app" as posts
-  component "offers-app" as offers
+  component "offers-app" as offers_dash
+  component "offers_app" as offers
   component "routes_app" as routes
 }
 

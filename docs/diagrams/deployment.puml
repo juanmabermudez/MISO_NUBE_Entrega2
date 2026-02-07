@@ -11,7 +11,7 @@ frame "cluster" {
 
   component "offers-app" as offers_dash
   component "offers_app" as offers
-  component "routes-app" as routes
+  component "routes_app" as routes_underscore
 
   database "users_db" as users_db
   database "posts_db" as posts_db
@@ -25,6 +25,6 @@ posts_dash --> posts_db
 posts --> posts_db
 offers_dash --> offers_db
 offers --> offers_db
-routes --> routes_db
+routes_underscore --> routes_db
 
 @enduml

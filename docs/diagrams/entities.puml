@@ -15,7 +15,7 @@ entity "users" as users {
   * updatedAt: datetime
 }
 
-entity "Route" as Route {
+entity "routes" as routes {
   * id: uuid
   * flightId: string
   * sourceAirportCode: string
@@ -49,7 +49,7 @@ entity "offers" as offers {
 }
 
 users ||--o{ posts : "owns"
-posts ||--o{ Offer : "receives"
-Route ||--o{ posts : "has"
+posts ||--o{ offers : "receives"
+routes ||--o{ posts : "has"
 
 @enduml
