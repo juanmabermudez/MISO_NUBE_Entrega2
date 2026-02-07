@@ -11,7 +11,7 @@ frame "cluster" {
 
   component "offers-app" as offers_dash
   component "offers_app" as offers
-  component "routes_app" as routes
+  component "routes-app" as routes
 
   database "users_db" as users_db
   database "posts_db" as posts_db
