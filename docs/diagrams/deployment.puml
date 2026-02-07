@@ -13,6 +13,8 @@ frame "cluster" {
 
   component "offers-app" as offers_dash
   component "offers_app" as offers
+  component "offers-app-service" as offers_app_service
+
   component "routes-app" as routes_dash
   component "routes_app" as routes_underscore
 

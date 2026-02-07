@@ -22,6 +22,7 @@ package "env" {
   component "routes-app-service" as routes_service
   component "routes_app" as routes
   component "routes_db" as routes_db
+  component "routes-db" as routes_db_dash
 }
 
 users_dash .. users_service
