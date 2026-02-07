@@ -13,6 +13,7 @@ package "env" {
   component "offers-app-service" as offers_service
   component "offers_app" as offers
   component "routes-app" as routes_dash
+  component "routes-app-service" as routes_service
   component "routes_app" as routes
 }
 
@@ -21,7 +22,8 @@ users_service .. users
 posts_dash .. posts_service
 posts_service .. posts_dash
 offers_dash .. offers_service
-offers_service .. offers
+offers_service .. off_service
+routes_service .. routesers
 routes_dash .. routes
 
 @enduml
