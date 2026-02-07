@@ -1,79 +1,41 @@
-@startuml
-title Vista de despliegue - Minikube (NodePort, Services, Pods, DBs)
+@startuml network_view
+!theme amiga
+title Vista de Red
 
-' Layout más "en columnas"
-left to right direction
-skinparam componentStyle rectangle
-skinparam shadowing false
-skinparam defaultTextAlignment center
-
-cloud "Internet" as internet
-
-rectangle "K8s" as k8s {
-  rectangle "Node" as node {
-
-    ' ===== USERS COLUMN =====
-    rectangle "users-network" as users_net {
-      rectangle "NodePort: 30000" as users_np
-      rectangle "users-app-service\nPort: 80" as users_app_svc
-      rectangle "pod\nusers_app\nPort: xxxx" as users_app_pod
-      rectangle "users-db-service\nPort: 5432" as users_db_svc
-      rectangle "pod\nusers_db\nPort: 5432" as users_db_pod
-
-      users_np --> users_app_svc
-      users_app_svc --> users_app_pod
-      users_app_pod --> users_db_svc
-      users_db_svc --> users_db_pod
-    }
-
-    ' ===== POSTS COLUMN =====
-    rectangle "posts-network" as posts_net {
-      rectangle "NodePort: 30001" as posts_np
-      rectangle "posts-app-service\nPort: 80" as posts_app_svc
-      rectangle "pod\nposts_app\nPort: xxxx" as posts_app_pod
-      rectangle "posts-db-service\nPort: 5432" as posts_db_svc
-      rectangle "pod\nposts_db\nPort: 5432" as posts_db_pod
-
-      posts_np --> posts_app_svc
-      posts_app_svc --> posts_app_pod
-      posts_app_pod --> posts_db_svc
-      posts_db_svc --> posts_db_pod
-    }
-
-    ' ===== ROUTES COLUMN =====
-    rectangle "routes-network" as routes_net {
-      rectangle "NodePort: 30002" as routes_np
-      rectangle "routes-app-service\nPort: 80" as routes_app_svc
-      rectangle "pod\nroutes_app\nPort: xxxx" as routes_app_pod
-      rectangle "routes-db-service\nPort: 5432" as routes_db_svc
-      rectangle "pod\nroutes_db\nPort: 5432" as routes_db_pod
-
-      routes_np --> routes_app_svc
-      routes_app_svc --> routes_app_pod
-      routes_app_pod --> routes_db_svc
-      routes_db_svc --> routes_db_pod
-    }
-
-    ' ===== OFFERS COLUMN =====
-    rectangle "offers-network" as offers_net {
-      rectangle "NodePort: 30003" as offers_np
-      rectangle "offers-app-service\nPort: 80" as offers_app_svc
-      rectangle "pod\noffers_app\nPort: xxxx" as offers_app_pod
-      rectangle "offers-db-service\nPort: 5432" as offers_db_svc
-      rectangle "pod\noffers_db\nPort: 5432" as offers_db_pod
-
-      offers_np --> offers_app_svc
-      offers_app_svc --> offers_app_pod
-      offers_app_pod --> offers_db_svc
-      offers_db_svc --> offers_db_pod
-    }
-  }
+package "env" {
+  component "users-app" as users_dash
+  component "users-app-service" as users_service
+  component "users_app" as users
+  component "users_db" as users_db
+  component "users-db" as users_db_dash
+  component "users-db-service" as users_db_service
+  component "posts-app" as posts_dash
+  component "posts-app-service" as posts_service
+  component "posts_app" as posts
+  component "posts_db" as posts_db
+  component "posts-db" as posts_db_dash
+  component "posts-db-service" as posts_db_service
+  component "offers-app" as offers_dash
+  component "offers-app-service" as offers_service
+  component "offers_app" as offers
+  component "offers_db" as offers_db
+  component "offers-db" as offers_db_dash
+  component "offers-db-service" as offers_db_service
+  component "routes-app" as routes_dash
+  component "routes-app-service" as routes_service
+  component "routes_app" as routes
+  component "routes_db" as routes_db
+  component "routes-db" as routes_db_dash
+  component "routes-db-service" as routes_db_service
 }
 
-' Flechas externas (como en la imagen: Internet a cada NodePort)
-internet ..> users_np
-internet ..> posts_np
-internet ..> routes_np
-internet ..> offers_np
+users_dash .. users_service
+users_service .. users
+posts_dash .. posts_service
+posts_service .. posts_dash
+offers_dash .. offers_service
+offers_service .. off_service
+routes_service .. routesers
+routes_dash .. routes
 
 @enduml
