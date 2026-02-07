@@ -5,6 +5,7 @@ title Vista de Despliegue
 frame "cluster" {
   component "users-app" as users_dash
   component "users_app" as users_underscore
+  component "users-app-service" as users_app_service
 
   component "posts-app" as posts_dash
   component "posts_app" as posts
