@@ -5,12 +5,14 @@ title Vista de Red
 package "env" {
   component "users-app" as users_dash
   component "users_app" as users
+  component "posts-app" as posts_dash
   component "posts_app" as posts
   component "offers_app" as offers
   component "routes_app" as routes
 }
 
 users_dash .. users
+users .. posts_dash
 users .. posts
 users .. offers
 users .. routes

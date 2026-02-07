@@ -29,7 +29,7 @@ entity "Route" as Route {
   * updatedAt: datetime
 }
 
-entity "Post" as Post {
+entity "posts" as posts {
   * id: uuid
   * routeId: uuid
   * userId: uuid
@@ -48,8 +48,8 @@ entity "Offer" as Offer {
   * createdAt: datetime
 }
 
-users ||--o{ Post : "owns"
-Post ||--o{ Offer : "receives"
-Route ||--o{ Post : "has"
+users ||--o{ posts : "owns"
+posts ||--o{ Offer : "receives"
+Route ||--o{ posts : "has"
 
 @enduml
