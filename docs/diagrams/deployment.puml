@@ -35,6 +35,7 @@ frame "cluster" {
   artifact "users-db-volumen" as users_db_volumen
   artifact "posts-db-volumen" as posts_db_volumen
   artifact "offers-db-volumen" as offers_db_volumen
+  artifact "routes-db-volumen" as routes_db_volumen
 }
 
 users_dash --> users_db
