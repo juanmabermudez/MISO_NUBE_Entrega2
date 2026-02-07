@@ -1,0 +1,32 @@
+name: Posts App - Unit Coverage
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - posts_app/**
+      - .github/workflows/posts_app_unit_coverage.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - posts_app/**
+      - .github/workflows/posts_app_unit_coverage.yml
+
+jobs:
+  posts_app_coverage:
+    runs-on: ubuntu-latest
+    name: Validate posts_app unit coverage
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.11
+      - name: Set up Poetry
+        uses: abatilo/actions-poetry@v3
+        with:
+          poetry-version: 2.1.1
+      - name: Run unit tests with coverage
+        run: make unittest DIR=posts_app
