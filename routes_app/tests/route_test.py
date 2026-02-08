@@ -46,7 +46,7 @@ class TestRouteView(unittest.TestCase):
 
     @patch("src.views.route.requests.get")
     def test_get_route_by_id_success(self, mock_get):
-        # 🔧 Simular token válido
+        
         mock_response = MagicMock()
         mock_response.status_code = 200
         mock_get.return_value = mock_response

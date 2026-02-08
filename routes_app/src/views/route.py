@@ -44,28 +44,19 @@ def validate_token_exists(headers):
 class RouteView(Resource):
     def get(self, route_id):
 
-        # Validar formato UUID
-        try:
-            route_uuid = uuid.UUID(route_id)
-        except ValueError:
-            return "", 400
-
-        # Validar token existente
+        # Validar token
         if not validate_token_exists(request.headers):
             return "No hay token en la solicitud", 403
 
-        # Validar token válido
         if not validate_valid_token(request.headers):
             return "El token está vacío o vencido", 401
 
-        # Buscar ruta
-        route = Route.query.filter_by(id=str(route_uuid)).first()
+        # Buscar por ID entero
+        route = Route.query.filter_by(id=route_id).first()
 
-        # No existe
         if not route:
             return "", 404
 
-        # Existe
         return route_schema.dump(route), 200
     
     def delete(self, route_id):

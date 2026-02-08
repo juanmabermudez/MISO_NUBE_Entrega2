@@ -19,7 +19,7 @@ class TestApp(unittest.TestCase):
     def test_create_app(self):
         response = self.client.get('/routes/ping')
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json, 'pong')
+        self.assertEqual(response.json, {"message": "pong"})
 
 if __name__ == '__main__':
     unittest.main()
