@@ -35,7 +35,7 @@ def create_app(db_dir=None):
     
     api = Api(app, prefix='/routes')
     api.add_resource(RoutesView,'')
-    api.add_resource(FlightView,'?flight=<string:flightId>') 
+    api.add_resource(FlightView, '/flight', '/flight/<string:flight_id>') 
     api.add_resource(RouteView, '/<string:route_id>')
     api.add_resource(CountView, '/count')
     api.add_resource(PingView, '/ping')

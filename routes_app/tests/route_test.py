@@ -188,9 +188,13 @@ class TestRoutesCoverage(unittest.TestCase):
         self.assertEqual(resp.status_code, 400)
 
     @patch("src.views.route.requests.get")
-    def test_post_routes_duplicate_flightid_returns_412(self, mock_get):
+    @patch("src.views.route.Route")
+    def test_post_routes_duplicate_flightid_returns_412(self, mock_route, mock_get):
+        # Token válido
         mock_get.return_value = MagicMock(status_code=200)
-        self._create_route_db("FLDUP")
+
+        # Simula que ya existe una ruta con ese flightId
+        mock_route.query.filter_by.return_value.first.return_value = MagicMock()
 
         payload = {
             "flightId": "FLDUP",
@@ -198,12 +202,14 @@ class TestRoutesCoverage(unittest.TestCase):
             "sourceCountry": "CO",
             "destinyAirportCode": "MDE",
             "destinyCountry": "CO",
-            "bagCost": 10,
-            "plannedStartDate": self._future_iso(10),
-            "plannedEndDate": self._future_iso(20),
+            "bagCost": 25.5,
+            "plannedStartDate": "2026-02-18T05:27:39.579119Z",
+            "plannedEndDate": "2026-02-28T05:27:39.579144Z"
         }
-        resp = self.client.post(self.ROUTES_PATH, json=payload, headers=self.headers)
-        self.assertEqual(resp.status_code, 412)
+
+        response = self.client.post("/routes", json=payload, headers=self.headers)
+
+        self.assertEqual(response.status_code, 412)
 
     @patch("src.views.route.requests.get")
     def test_post_routes_invalid_date_format_returns_412(self, mock_get):

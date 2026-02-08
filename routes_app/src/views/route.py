@@ -165,7 +165,7 @@ class CountView(Resource):
 
 
 class FlightView(Resource):
-    def get(self, flight_id):
+    def get(self, flight_id=None):
         if not validate_token_exists(request.headers):
             return "El token no es valido o esta vencido", 401
         if not validate_valid_token(request.headers):
