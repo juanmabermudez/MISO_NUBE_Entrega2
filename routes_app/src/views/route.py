@@ -1,4 +1,4 @@
-from models.models import db, RouteSchema, Route
+from src.models.models import db, RouteSchema, Route
 import os
 import requests
 from flask_restful import Resource
