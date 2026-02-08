@@ -3,7 +3,7 @@ from __future__ import annotations
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from config import get_database_url
+from .config import get_database_url
 from models.offer import Base
 
 _engine = None
