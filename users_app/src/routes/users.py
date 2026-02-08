@@ -27,27 +27,27 @@ def create_user():
     
     # Validate required fields
     if not data or not all(key in data for key in ['username', 'password', 'email']):
-        raise HttpError("Missing required fields: username, password, email", 400)
+        return '', 400
     
-    username = data.get('username', '').strip()
-    password = data.get('password', '').strip()
-    email = data.get('email', '').strip()
+    username = data.get('username', '').strip() if isinstance(data.get('username'), str) else data.get('username')
+    password = data.get('password', '').strip() if isinstance(data.get('password'), str) else data.get('password')
+    email = data.get('email', '').strip() if isinstance(data.get('email'), str) else data.get('email')
     dni = data.get('dni')
     fullName = data.get('fullName')
     phoneNumber = data.get('phoneNumber')
     
-    # Validate fields
+    # Validate fields are not empty/None
     if not username or not password or not email:
-        raise HttpError("username, password, and email cannot be empty", 400)
+        return '', 400
     
     if not is_valid_username(username):
-        raise HttpError("username can only contain letters, numbers, hyphens, and underscores", 400)
+        return '', 400
     
     if not is_valid_email(email):
-        raise HttpError("email format is invalid", 400)
+        return '', 400
     
     if len(password) < 6:
-        raise HttpError("password must be at least 6 characters long", 400)
+        return '', 400
     
     session = Session()
     try:
@@ -57,7 +57,8 @@ def create_user():
         ).first()
         
         if existing_user:
-            raise HttpError("User with this username or email already exists", 412)
+            session.close()
+            return '', 412
         
         # Create new user
         user = User(
@@ -80,11 +81,11 @@ def create_user():
     except IntegrityError:
         session.rollback()
         session.close()
-        raise HttpError("User with this username or email already exists", 412)
+        return '', 412
     except Exception as e:
         session.rollback()
         session.close()
-        raise HttpError(str(e), 400)
+        return '', 400
 
 
 @users_blueprint.route('/users/<user_id>', methods=['PATCH'])
@@ -92,15 +93,21 @@ def update_user(user_id):
     """Update user information"""
     data = request.get_json()
     
+    # Validate that body is not empty
     if not data or len(data) == 0:
-        raise HttpError("Request body must contain at least one field to update", 400)
+        return '', 400
     
     # Validate that only allowed fields are present
     allowed_fields = {'status', 'dni', 'fullName', 'phoneNumber'}
     provided_fields = set(data.keys())
     
+    # Check if at least one allowed field is present
+    if not provided_fields.intersection(allowed_fields):
+        return '', 400
+    
+    # Check if any disallowed fields are present
     if not provided_fields.issubset(allowed_fields):
-        raise HttpError(f"Only these fields can be updated: {', '.join(allowed_fields)}", 400)
+        return '', 400
     
     session = Session()
     try:
@@ -108,7 +115,7 @@ def update_user(user_id):
         
         if not user:
             session.close()
-            raise HttpError("User not found", 404)
+            return '', 404
         
         # Update only provided fields
         if 'status' in data:
@@ -130,7 +137,7 @@ def update_user(user_id):
     except Exception as e:
         session.rollback()
         session.close()
-        raise HttpError(str(e), 400)
+        return '', 400
 
 
 @users_blueprint.route('/users/auth', methods=['POST'])
@@ -138,14 +145,15 @@ def authenticate_user():
     """Generate token for user"""
     data = request.get_json()
     
+    # Validate required fields
     if not data or 'username' not in data or 'password' not in data:
-        raise HttpError("Missing required fields: username, password", 400)
+        return '', 400
     
-    username = data.get('username', '').strip()
-    password = data.get('password', '').strip()
+    username = data.get('username', '').strip() if isinstance(data.get('username'), str) else data.get('username')
+    password = data.get('password', '').strip() if isinstance(data.get('password'), str) else data.get('password')
     
     if not username or not password:
-        raise HttpError("username and password cannot be empty", 400)
+        return '', 400
     
     session = Session()
     try:
@@ -153,7 +161,7 @@ def authenticate_user():
         
         if not user or not user.verify_password(password):
             session.close()
-            raise HttpError("User not found or invalid password", 404)
+            return '', 404
         
         user.generate_token()
         session.commit()
@@ -165,7 +173,7 @@ def authenticate_user():
     except Exception as e:
         session.rollback()
         session.close()
-        raise HttpError(str(e), 400)
+        return '', 400
 
 
 @users_blueprint.route('/users/me', methods=['GET'])
@@ -174,16 +182,16 @@ def get_current_user():
     auth_header = request.headers.get('Authorization')
     
     if not auth_header:
-        raise HttpError("Authorization header is required", 403)
+        return '', 403
     
     # Parse Bearer token
     try:
         parts = auth_header.split()
         if len(parts) != 2 or parts[0].lower() != 'bearer':
-            raise HttpError("Invalid authorization header format", 403)
+            return '', 403
         token = parts[1]
     except:
-        raise HttpError("Invalid authorization header format", 403)
+        return '', 403
     
     session = Session()
     try:
@@ -191,19 +199,16 @@ def get_current_user():
         
         if not user or not user.is_token_valid():
             session.close()
-            raise HttpError("Invalid or expired token", 401)
+            return '', 401
         
         response = user.to_dict()
         session.close()
         return jsonify(response), 200
         
-    except HttpError:
-        session.close()
-        raise
     except Exception as e:
         session.rollback()
         session.close()
-        raise HttpError(str(e), 401)
+        return '', 401
 
 
 @users_blueprint.route('/users/count', methods=['GET'])

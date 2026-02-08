@@ -106,32 +106,8 @@ class TestUserModel:
 class TestUserAPI:
     """Tests for User API endpoints"""
 
-    @patch('routes.users.Session')
-    def test_create_user_success(self, mock_session_class, client):
+    def test_create_user_success(self, client):
         """Test successful user creation"""
-        mock_session = MagicMock()
-        mock_session_class.return_value = mock_session
-        mock_session.query().filter().first.return_value = None
-        
-        user_id = str(uuid.uuid4())
-        mock_user = User(id=user_id, username="newuser", email="new@example.com")
-        mock_session.add = MagicMock()
-        mock_session.commit = MagicMock()
-        mock_session.close = MagicMock()
-        
-        # Mock the user creation
-        with patch.object(User, '__init__', lambda x, **kwargs: None):
-            user = User()
-            user.id = uuid.uuid4()
-            user.createdAt = utc_now_no_microseconds()
-            
-            def to_created_response():
-                return {
-                    "id": str(user.id),
-                    "createdAt": to_iso_utc(user.createdAt)
-                }
-            user.to_created_response = to_created_response
-        
         response = client.post('/users', json={
             "username": "newuser",
             "password": "password123",
@@ -139,6 +115,9 @@ class TestUserAPI:
         })
         
         assert response.status_code == 201
+        data = json.loads(response.data)
+        assert "id" in data
+        assert "createdAt" in data
 
     @patch('routes.users.Session')
     def test_create_user_missing_fields(self, mock_session_class, client):
