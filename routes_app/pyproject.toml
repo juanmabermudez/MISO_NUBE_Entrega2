@@ -2,49 +2,51 @@
 name = "routes_app"
 version = "1.0.0"
 description = "Servicio de trayectos (routes)."
-authors = [
-  "David Cruz"
-]
+authors = ["David Cruz"]
 license = "MIT"
 readme = "README.md"
 package-mode = false
-packages = [{include = "*", from = "src"}]
+packages = [{ include = "*", from = "src" }]
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
 
 [tool.poetry.dependencies]
-aniso8601
-blinker
-click
-Flask
-Flask-RESTful
-Flask-SQLAlchemy
-itsdangerous
-Jinja2
-MarkupSafe
-marshmallow
-marshmallow-sqlalchemy
-packaging
-psycopg[binary]
-pytz
-six
-SQLAlchemy
-typing_extensions
-Werkzeug
-requests
-gunicorn
-python-dotenv
-psycopg2-binary
+python = "^3.11"
+
+Flask = "*"
+Flask-RESTful = "0.3.10"
+Flask-SQLAlchemy = "3.1.1"
+
+SQLAlchemy = "2.0.32"
+psycopg2-binary = "*"
+
+aniso8601 = "9.0.1"
+blinker = "1.8.2"
+click = "8.1.7"
+itsdangerous = "2.2.0"
+Jinja2 = "3.1.4"
+MarkupSafe = "2.1.5"
+
+marshmallow = "3.21.3"
+marshmallow-sqlalchemy = "1.1.0"
+
+packaging = "24.1"
+pytz = "2024.1"
+six = "1.16.0"
+typing_extensions = "4.12.2"
+
+Werkzeug = "3.0.3"
+requests = "2.32.3"
+gunicorn = "20.1.0"
+python-dotenv = "*"
 
 [tool.poetry.group.dev.dependencies]
-pytest = "~8.4.0"
-pytest-cov = "~6.1.1"
+pytest = "8.4.0"
+pytest-cov = "6.1.1"
 
 [tool.pytest.ini_options]
 python_files = "*_test.py"
-pythonpath = "src"
-testpaths = [
-  "tests"
-]
+pythonpath = ["src"]
+testpaths = ["tests"]
