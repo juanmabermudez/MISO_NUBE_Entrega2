@@ -1,7 +1,7 @@
 from flask import Flask, jsonify
-from errors.errors import HttpError
-from routes.offers import router
-from models.offer import Base
+from .errors.errors import HttpError
+from .routes.offers import router
+from .models.offer import Base
 from session import engine
 
 app = Flask(__name__)
