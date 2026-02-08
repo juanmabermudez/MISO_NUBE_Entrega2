@@ -1,4 +1,4 @@
-name: Evaluador Pruebas Unitarias
+﻿name: Evaluador Pruebas Unitarias
 # Actualice este pipeline si usted decide trabajar en una tecnología diferente a Python.
 on:
   push:
@@ -27,6 +27,24 @@ jobs:
         run: make lintcheck DIR=pets_app
       - name: Run unit tests
         run: make unittest DIR=pets_app
+
+  users_app:
+    runs-on: ubuntu-latest
+    name: Verify users_app coverage
+    strategy:
+      fail-fast: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.11
+      - name: Set up Poetry
+        uses: abatilo/actions-poetry@v3
+        with:
+          poetry-version: 2.1.1
+      - name: Run unit tests with coverage
+        run: make unittest DIR=users_app
 
   posts_app:
     runs-on: ubuntu-latest
