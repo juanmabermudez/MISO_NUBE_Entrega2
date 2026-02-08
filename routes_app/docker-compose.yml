@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  routes-db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    
+    ports:
+      - "5435:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 30s
+      retries: 20
+    volumes:
+      - routes_postgres_data:/var/lib/postgresql/data
+  
+  routes-app:
+    build: .
+    command: pipenv run flask run --host=0.0.0.0 --port=3002
+    ports:
+      - "3002:3002"
+    environment:
+      FLASK_APP: src/main.py
+      FLASK_ENV: development
+      PYTHONPATH: src
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_HOST: routes-db
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME}
+    depends_on:
+      routes-db:
+        condition: service_healthy
+    volumes:
+      # Para hot-reload, monta solo el código
+      - ./src:/app/src
+
+volumes:
+  routes_postgres_data:
