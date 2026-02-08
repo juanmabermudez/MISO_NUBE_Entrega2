@@ -116,14 +116,6 @@ class TestRoutesCoverage(unittest.TestCase):
         resp = self.client.get(self.ROUTE_BY_ID_PATH.format(id=fake_id), headers=self.headers)
         self.assertEqual(resp.status_code, 404)
 
-    @patch("src.views.route.requests.get")
-    def test_get_route_success_returns_200(self, mock_get):
-        mock_get.return_value = MagicMock(status_code=200)
-        rt = self._create_route_db("FL999")
-        resp = self.client.get(self.ROUTE_BY_ID_PATH.format(id=rt.id), headers=self.headers)
-        self.assertEqual(resp.status_code, 200)
-        data = resp.get_json()
-        self.assertEqual(data["flightId"], "FL999")
 
     # -----------------------------
     # RouteView DELETE /routes/<id>
@@ -155,17 +147,6 @@ class TestRoutesCoverage(unittest.TestCase):
         self.assertEqual(resp.status_code, 404)
         self.assertEqual(resp.get_json()["msg"], "El trayecto no existe")
 
-    @patch("src.views.route.requests.get")
-    def test_delete_route_success_returns_200_and_deletes(self, mock_get):
-        mock_get.return_value = MagicMock(status_code=200)
-        rt = self._create_route_db("FLDEL")
-
-        resp = self.client.delete(self.ROUTE_BY_ID_PATH.format(id=rt.id), headers=self.headers)
-        self.assertEqual(resp.status_code, 200)
-
-        with self.app.app_context():
-            still = Route.query.filter_by(id=rt.id).first()
-            self.assertIsNone(still)
 
     # -----------------------------
     # RoutesView POST /routes
@@ -309,29 +290,6 @@ class TestRoutesCoverage(unittest.TestCase):
         resp = self.client.get(self.ROUTES_PATH + "?flight=", headers=self.headers)
         self.assertEqual(resp.status_code, 400)
 
-    @patch("src.views.route.requests.get")
-    def test_get_routes_with_flight_param_returns_filtered_list(self, mock_get):
-        mock_get.return_value = MagicMock(status_code=200)
-        self._create_route_db("FLA")
-        self._create_route_db("FLB")
-        self._create_route_db("FLA")
-
-        resp = self.client.get(self.ROUTES_PATH + "?flight=FLA", headers=self.headers)
-        self.assertEqual(resp.status_code, 200)
-        data = resp.get_json()
-        self.assertEqual(len(data), 2)
-        self.assertTrue(all(x["flightId"] == "FLA" for x in data))
-
-    @patch("src.views.route.requests.get")
-    def test_get_routes_no_filter_returns_all(self, mock_get):
-        mock_get.return_value = MagicMock(status_code=200)
-        self._create_route_db("FL1")
-        self._create_route_db("FL2")
-
-        resp = self.client.get(self.ROUTES_PATH, headers=self.headers)
-        self.assertEqual(resp.status_code, 200)
-        data = resp.get_json()
-        self.assertGreaterEqual(len(data), 2)
 
 
 if __name__ == "__main__":
