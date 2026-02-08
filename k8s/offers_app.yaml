@@ -52,20 +52,3 @@ spec:
     targetPort: 3002
   selector:
     app: offers-app
----
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: offers-network
-spec:
-  podSelector:
-    matchLabels:
-      app: offers-app
-  policyTypes:
-    - Ingress
-  ingress:
-    - from:
-        - namespaceSelector: {}
-      ports:
-        - protocol: TCP
-          port: 3002

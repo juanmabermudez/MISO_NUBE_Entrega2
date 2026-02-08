@@ -89,7 +89,7 @@ spec:
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: posts-db-policy
+  name: posts-network
   namespace: default
 spec:
   podSelector:
