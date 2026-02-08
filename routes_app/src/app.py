@@ -1,6 +1,6 @@
 from flask_restful import Api
 from sqlalchemy import DDL
-from models.models import db
+from src.models.models import db
 from views.route import RoutesView, RouteView, CountView, FlightView
 from views.ping import PingView
 from views.db_reset import DBResetView
