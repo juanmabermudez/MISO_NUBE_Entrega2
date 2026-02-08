@@ -16,7 +16,7 @@ class TestApp(unittest.TestCase):
         with self.app.app_context():
             db.drop_all()
 
-    def test_create_flask_app(self):
+    def test_create_app(self):
         response = self.client.get('/routes/ping')
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json, 'pong')
