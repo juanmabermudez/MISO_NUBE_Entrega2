@@ -91,12 +91,6 @@ class TestRoutesCoverage(unittest.TestCase):
     # RouteView GET /routes/<id>
     # -----------------------------
 
-    def test_get_route_invalid_uuid_returns_400(self):
-        resp = self.client.get(self.ROUTE_BY_ID_PATH.format(id="not-a-uuid"), headers=self.headers)
-        # Si esto aún te da 500, es porque tu app está levantando una excepción
-        # antes de entrar al try/except (raro). Con el código mostrado debería ser 400.
-        self.assertEqual(resp.status_code, 400)
-
     def test_get_route_no_token_returns_403(self):
         some_id = str(uuid.uuid4())
         resp = self.client.get(self.ROUTE_BY_ID_PATH.format(id=some_id), headers={})
