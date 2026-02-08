@@ -289,7 +289,7 @@ python -m pytest tests/ -v
 python -m pytest tests/ -v --cov=src --cov-report=term-missing
 
 # Ejecutar pruebas específicas
-python -m pytest tests/api/test_posts_api.py -v
+python -m pytest tests/api/test_offers_api.py -v
 
 # Generar reporte HTML
 python -m pytest tests/ --cov=src --cov-report=html
@@ -316,15 +316,15 @@ newman run tests/api/pets.postman_collection.json
 
 ### Archivos K8s
 
-- [k8s/posts_app/posts_db.yaml](../../k8s/posts_app/posts_db.yaml) - PostgreSQL con PV/PVC, ConfigMap, Service, NetworkPolicy
-- [k8s/posts_app/posts_app.yaml](../../k8s/posts_app/posts_app.yaml) - Flask app con Deployment, Service (NodePort), healthchecks, NetworkPolicy
-- [k8s/posts_app/kustomization.yaml](../../k8s/posts_app/kustomization.yaml) - Coordinador local
+- [k8s/offers_app/offers_db.yaml](../../k8s/offers_app/offers_db.yaml) - PostgreSQL con PV/PVC, ConfigMap, Service, NetworkPolicy
+- [k8s/offers_app/offers_app.yaml](../../k8s/offers_app/offers_app.yaml) - Flask app con Deployment, Service (NodePort), healthchecks, NetworkPolicy
+- [k8s/offers_app/kustomization.yaml](../../k8s/offers_app/kustomization.yaml) - Coordinador local
 
 ### Requisitos K8s
 
 - Namespace: `default` (obligatorio)
 - ImagePullPolicy: `Never` (para Minikube local)
-- Healthchecks: `/posts/ping` en puerto 3001
+- Healthchecks: `/offers/ping` en puerto 3001
 - NetworkPolicies: Aislamiento entre BD y app
 
 ### Verificar Despliegue
@@ -334,11 +334,11 @@ newman run tests/api/pets.postman_collection.json
 kubectl get all -n default
 
 # BD
-kubectl get pods -l app=posts-db
+kubectl get pods -l app=offers-db
 kubectl exec -it <pod-db> -- psql -U postgres -c "\l"
 
 # App
-kubectl get pods -l app=posts-app
+kubectl get pods -l app=offers-app
 kubectl logs <pod-app>
 
 # Red
