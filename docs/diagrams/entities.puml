@@ -1,0 +1,55 @@
+@startuml entities_view
+!theme amiga
+title Vista de Información - Entidades
+
+entity "users" as users {
+  * id: uuid
+  * username: string
+  * email: string
+  * password: string
+  * salt: string
+  * token: string
+  * status: string
+  * expireAt: datetime
+  * createdAt: datetime
+  * updatedAt: datetime
+}
+
+entity "routes" as routes {
+  * id: uuid
+  * flightId: string
+  * sourceAirportCode: string
+  * sourceCountry: string
+  * destinyAirportCode: string
+  * destinyCountry: string
+  * bagCost: int
+  * plannedStartDate: datetime
+  * plannedEndDate: datetime
+  * createdAt: datetime
+  * updatedAt: datetime
+}
+
+entity "posts" as posts {
+  * id: uuid
+  * routeId: uuid
+  * userId: uuid
+  * expireAt: datetime
+  * createdAt: datetime
+}
+
+entity "offers" as offers {
+  * id: uuid
+  * postId: uuid
+  * userId: uuid
+  * description: string
+  * size: string
+  * fragile: boolean
+  * offer: number
+  * createdAt: datetime
+}
+
+users ||--o{ posts : "owns"
+posts ||--o{ offers : "receives"
+routes ||--o{ posts : "has"
+
+@enduml
