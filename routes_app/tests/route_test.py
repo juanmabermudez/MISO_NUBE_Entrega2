@@ -1,5 +1,7 @@
 import unittest
+import os
 from datetime import date
+from unittest.mock import patch, MagicMock
 
 from src.app import create_app
 from src.models.models import db, Route
@@ -8,29 +10,24 @@ from src.models.models import db, Route
 class TestRouteView(unittest.TestCase):
 
     def setUp(self):
-        """
-        Se ejecuta antes de cada test.
-        Crea la app con SQLite en memoria y prepara el cliente HTTP.
-        """
+        os.environ["USERS_PATH"] = "http://mock-users"
+
         self.app = create_app("sqlite:///:memory:")
         self.client = self.app.test_client()
+
+        self.headers = {
+            "Authorization": "Bearer test-token"
+        }
 
         with self.app.app_context():
             db.create_all()
 
     def tearDown(self):
-        """
-        Se ejecuta después de cada test.
-        Limpia completamente la base de datos.
-        """
         with self.app.app_context():
             db.session.remove()
             db.drop_all()
 
     def _create_route(self):
-        """
-        Helper para crear un Route válido en la DB.
-        """
         route = Route(
             flightId="FL123",
             sourceAirportCode="BOG",
@@ -47,28 +44,41 @@ class TestRouteView(unittest.TestCase):
         db.session.commit()
         return route
 
-    def test_get_route_by_id_success(self):
-        """
-        GET /routes/<id> debe retornar 200 cuando la ruta existe.
-        """
+    @patch("src.views.route.requests.get")
+    def test_get_route_by_id_success(self, mock_get):
+        # 🔧 Simular token válido
+        mock_response = MagicMock()
+        mock_response.status_code = 200
+        mock_get.return_value = mock_response
+
         with self.app.app_context():
             route = self._create_route()
             route_id = route.id
 
-        response = self.client.get(f"/routes/{route_id}")
+        response = self.client.get(
+            f"/routes/{route_id}",
+            headers=self.headers
+        )
 
         self.assertEqual(response.status_code, 200)
-
         data = response.get_json()
-        self.assertIsNotNone(data)
 
         self.assertEqual(data["flightId"], "FL123")
         self.assertEqual(data["sourceAirportCode"], "BOG")
         self.assertEqual(data["destinyAirportCode"], "MDE")
 
-    def test_get_route_by_id_not_found(self):
-        """
-        GET /routes/<id> debe retornar 404 cuando la ruta no existe.
-        """
-        response = self.client.get("/routes/12345678-1234-5678-1234-567812345678")
+    @patch("src.views.route.requests.get")
+    def test_get_route_by_id_not_found(self, mock_get):
+        # 🔧 Simular token válido
+        mock_response = MagicMock()
+        mock_response.status_code = 200
+        mock_get.return_value = mock_response
+
+        fake_uuid = "12345678-1234-5678-1234-567812345678"
+
+        response = self.client.get(
+            f"/routes/{fake_uuid}",
+            headers=self.headers
+        )
+
         self.assertEqual(response.status_code, 404)
