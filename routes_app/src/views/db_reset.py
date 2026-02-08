@@ -1,4 +1,4 @@
-from routes_app import db, RouteSchema, Route
+from models.models import db, RouteSchema, Route
 from flask_restful import Resource
 
 route_schema = RouteSchema()

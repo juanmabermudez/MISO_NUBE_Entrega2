@@ -1,9 +1,9 @@
 from flask_restful import Api
 from sqlalchemy import DDL
-from routes_app.src.models.models import db
-from routes_app.src.views.route import RoutesView, RouteView, CountView, FlightView
-from routes_app.src.views.ping import PingView
-from routes_app.src.views.db_reset import DBResetView
+from models.models import db
+from views.route import RoutesView, RouteView, CountView, FlightView
+from views.ping import PingView
+from views.db_reset import DBResetView
 from flask import Flask
 import logging
 import os
@@ -23,7 +23,9 @@ def get_database_url():
     return f'postgresql://{db_user}:{db_pass}@{db_host}:{db_port}/{db_name}'
 
 
-def create_flask_app(db_dir='postgresql://admin:admin@routes_db:5432/routes_db'):
+def create_app(db_dir=None):
+    if db_dir is None:
+        db_dir = get_database_url()
     app = Flask(__name__)
     app.config['SQLALCHEMY_DATABASE_URI'] = db_dir
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
@@ -46,5 +48,5 @@ def create_flask_app(db_dir='postgresql://admin:admin@routes_db:5432/routes_db')
 if __name__ == '__main__':
     db_dir = get_database_url()
     print(db_dir)
-    app = create_flask_app(db_dir)
+    app = create_app(db_dir)
     app.run(debug=True, port= 3002, host='0.0.0.0')
