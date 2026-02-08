@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: routes-app
-          image: routes-app:latest
+          image: routes_app:latest
           imagePullPolicy: Never
           ports:
             - containerPort: 3002

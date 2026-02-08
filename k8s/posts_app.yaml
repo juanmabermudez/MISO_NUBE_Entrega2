@@ -27,7 +27,7 @@ spec:
     spec:
       containers:
         - name: posts-app
-          image: posts-app:latest
+          image: posts_app:latest
           imagePullPolicy: Never
           ports:
             - containerPort: 3001
