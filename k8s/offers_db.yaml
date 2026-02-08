@@ -55,7 +55,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: offers-db
+  name: offers-db-service
   namespace: default
 spec:
   type: ClusterIP
@@ -64,3 +64,22 @@ spec:
     targetPort: 5432
   selector:
     app: offers-db
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: offers-db-network
+spec:
+  podSelector:
+    matchLabels:
+      app: offers-db
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: offers-app
+      ports:
+        - protocol: TCP
+          port: 5432

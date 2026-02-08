@@ -31,7 +31,7 @@ spec:
               name: offers-db-secret
               key: password
         - name: DB_HOST
-          value: offers-db
+          value: offers-db-service
         - name: DB_PORT
           value: "5432"
         - name: DB_NAME
@@ -43,7 +43,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: offers-app
+  name: offers-app-service
   namespace: default
 spec:
   type: LoadBalancer
@@ -52,3 +52,20 @@ spec:
     targetPort: 3002
   selector:
     app: offers-app
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: offers-network
+spec:
+  podSelector:
+    matchLabels:
+      app: offers-app
+  policyTypes:
+    - Ingress
+  ingress:
+    - from:
+        - namespaceSelector: {}
+      ports:
+        - protocol: TCP
+          port: 3002
