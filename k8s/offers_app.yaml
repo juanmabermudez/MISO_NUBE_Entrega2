@@ -16,7 +16,7 @@ spec:
       containers:
       - name: offers-app
         image: offers_app:latest
-        imagePullPolicy: Never
+        imagePullPolicy: IfNotPresent
         ports:
         - containerPort: 3002
         env:
