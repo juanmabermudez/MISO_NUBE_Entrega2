@@ -1,6 +1,6 @@
 from flask import Blueprint, jsonify, request
-from assembly import build_create_offer_controller, buildCountOffersController, buildDeleteOfferController, buildGetOfferController, buildListOffersController, buildResetOffersController
-from errors.errors import HttpError
+from ..assembly import build_create_offer_controller, buildCountOffersController, buildDeleteOfferController, buildGetOfferController, buildListOffersController, buildResetOffersController
+from ..errors.errors import HttpError
 
 router = Blueprint("offers", __name__)
 
