@@ -1,10 +1,40 @@
 import uuid
 from datetime import datetime, timedelta, timezone
 from sqlalchemy import Column, String, DateTime
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy.types import TypeDecorator, CHAR
+from sqlalchemy.dialects.postgresql import UUID as PG_UUID
 from sqlalchemy.orm import declarative_base
 import hashlib
 import os
+
+
+class GUID(TypeDecorator):
+    """Platform-independent GUID type that uses CHAR(32), storing as stringified hex values."""
+    impl = CHAR
+    cache_ok = True
+
+    def load_dialect_impl(self, dialect):
+        if dialect.name == 'postgresql':
+            return dialect.type_descriptor(PG_UUID())
+        return dialect.type_descriptor(CHAR(36))
+
+    def process_bind_param(self, value, dialect):
+        if value is None:
+            return value
+        elif dialect.name == 'postgresql':
+            return str(value)
+        else:
+            if not isinstance(value, uuid.UUID):
+                return str(uuid.UUID(value))
+            return str(value)
+
+    def process_result_value(self, value, dialect):
+        if value is None:
+            return value
+        if not isinstance(value, uuid.UUID):
+            return uuid.UUID(value)
+        return value
+
 
 Base = declarative_base()
 
@@ -16,6 +46,8 @@ def utc_now_no_microseconds() -> datetime:
 
 def to_iso_utc(dt: datetime) -> str:
     """Convert datetime to ISO 8601 format (UTC)"""
+    if dt is None:
+        return None
     if dt.tzinfo is None:
         return dt.strftime("%Y-%m-%dT%H:%M:%S")
     return dt.astimezone(timezone.utc).replace(tzinfo=None).strftime("%Y-%m-%dT%H:%M:%S")
@@ -29,7 +61,7 @@ def hash_password(password: str, salt: str) -> str:
 class User(Base):
     __tablename__ = "users"
 
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    id = Column(GUID(), primary_key=True, default=uuid.uuid4)
     username = Column(String, nullable=False, unique=True)
     email = Column(String, nullable=False, unique=True)
     phoneNumber = Column(String, nullable=True)

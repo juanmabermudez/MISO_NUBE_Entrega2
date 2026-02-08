@@ -1,29 +1,31 @@
-class HttpError(Exception):
-    code = 422
-    description = "Error"
+from werkzeug.exceptions import NotFound
 
-class Unauthorized(HttpError):
-    code = 401
-    description = "Unauthorized"
+class HttpError(Exception):
+    def __init__(self, code: int, description: str = ""):
+        self.code = code
+        self.description = description
+        super().__init__(description)
+
 
 class IncompleteParams(HttpError):
-    code = 400
-    description = "Bad request"
+    def __init__(self):
+        super().__init__(400, "Incomplete params")
+
+
+class InvalidUUIDError(HttpError):
+    def __init__(self, msg="Invalid UUID"):
+        super().__init__(400, msg)
+
 
 class InvalidParam(HttpError):
-    code = 400
-    description = "Bad param"
+    def __init__(self, msg="Invalid param"):
+        super().__init__(400, msg)
 
-class OfferNotFoundError(HttpError):
-    code = 404
-    description = "Offer does not exist"
 
-class InvalidParamFormat(HttpError):
-    code = 412
-    description = "Bad request"
-class ExternalError(HttpError):
-    code = 422
-    description = "External error"
+class InvalidBusinessRule(HttpError):
+    def __init__(self, msg="Invalid value"):
+        super().__init__(412, msg)
 
-    def __init__(self, code):
-        self.code = code
+class OfferNotFoundError(NotFound):
+    description = "Offer not found"
+ 

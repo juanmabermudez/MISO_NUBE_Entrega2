@@ -1,6 +1,6 @@
 # Posts App
 
-Componente que cumple con la función de gestionar las publicaciones (posts) en la plataforma. La dinámica consiste en que el **Arrendador** crea publicaciones en la plataforma indicando el trayecto en el que puede llevar un envío. Los **Arrendatarios** pueden revisar las publicaciones y ofertar por un espacio en el maletero ofrecido.
+Componente que cumple con la función de gestionar las publicaciones (posts) en la plataforma. La dinámica consiste en que el **Arrendador** crea publicaciones en la plataforma indicando el trayecto en el que puede llevar un envío en el espacio disponible de su vehículo. Los **Arrendatarios** pueden revisar las publicaciones y ofertar por un espacio en el maletero ofrecido.
 
 ## Índice
 
@@ -341,18 +341,8 @@ IncompleteParams       # 400 Bad Request
 - SQLAlchemy ORM 2.0.30
 - Esquema automático (sin migraciones aún)
 
-## Documentación Técnica
-
-- **Vistas de Arquitectura**: `docs/diagrams/`
-  - Vista Funcional (hexágono + BD)
-  - Vista de Información (entidades y relaciones)
-  - Vista de Despliegue (Docker + K8s)
-  - Vista de Red (NetworkPolicies)
-
-- **Especificación API**: [tests/api/pets.postman_collection.json](tests/api/pets.postman_collection.json) (22 test cases)
-- **Configuración Global**: [config.yaml](../config.yaml)
-
-## Autor
+# Autor
 
 **MISW-4301 - Desarrollo de Aplicaciones en la Nube**  
-Grupo 9 - Semestre 202611
+* Grupo 9 - Carlos Rios
+* IA utilizada - Claude Sonnet 4.5

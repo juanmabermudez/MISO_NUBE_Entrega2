@@ -25,6 +25,7 @@ services:
     ports:
       - "3003:3003"
     environment:
+      DATABASE_URL: postgresql+psycopg2://postgres:postgres@offers-db:5432/offers
       FLASK_APP: src/main.py
       FLASK_ENV: development
       PYTHONPATH: src
