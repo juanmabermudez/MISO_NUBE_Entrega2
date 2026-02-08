@@ -23,10 +23,10 @@ spec:
     requests:
       storage: 1Gi
 ---
-apiVersion: v1
-kind: ConfigMap
+apiVersion: apps/v1
+kind: Deployment
 metadata:
-  mame: routes-db-config
+  name: routes-db
   namespace: default
 spec:
   replicas: 1
@@ -43,10 +43,12 @@ spec:
           image: postgres:15-alpine
           ports:
             - containerPort: 5432
-          envFrom:
-            - configMapRef:
-                name: routes-db-config
-          VolumeMounts:
+          env:
+            - name: POSTGRES_USER
+              value: postgres
+            - name: POSTGRES_PASSWORD
+              value: postgres
+          volumeMounts:
             - name: routes-db-storage
               mountPath: /var/lib/postgresql/data
           livenessProbe:
@@ -92,6 +94,6 @@ spec:
         - podSelector:
             matchLabels:
               app: routes-app
-            ports:
-              - protocol: TCP
-                port: 5432
+      ports:
+        - protocol: TCP
+          port: 5432
