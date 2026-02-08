@@ -5,11 +5,11 @@ from src.models.models import db
 from src.views.route import RoutesView, RouteView
 from src.views.ping import PingView
 from src.views.db_reset import DBResetView
-from src.app import create_flask_app
+from src.app import create_app
 
 class TestApp(unittest.TestCase):
     def setUp(self):
-        self.app = create_flask_app('sqlite:///:memory:')
+        self.app = create_app('sqlite:///:memory:')
         self.client = self.app.test_client()
 
     def tearDown(self):
