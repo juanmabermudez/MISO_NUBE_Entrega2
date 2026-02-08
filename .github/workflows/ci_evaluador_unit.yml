@@ -81,3 +81,21 @@ jobs:
           poetry-version: 2.1.1
       - name: Run unit tests with coverage
         run: make unittest DIR=routes_app
+
+  offers_app:
+    runs-on: ubuntu-latest
+    name: Verify offers_app coverage
+    strategy:
+      fail-fast: true
+    steps:
+      - uses: actions/checkout@v4
+      - name: set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: 3.11
+      - name: Set up Poetry
+        uses: abatilo/actions-poetry@v3
+        with:
+          poetry-version: 2.1.1
+      - name: Run unit tests with coverage
+        run: make unittest DIR=offers_app
