@@ -1,5 +1,5 @@
 import uuid
-from errors.errors import InvalidUUIDError
+from ..errors.errors import InvalidUUIDError
 
 class ListOffers:
     def __init__(self, repository):

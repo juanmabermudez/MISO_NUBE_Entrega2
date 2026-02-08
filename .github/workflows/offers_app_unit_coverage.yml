@@ -1,0 +1,51 @@
+name: Offers App - Unit Coverage
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - offers_app/**
+      - .github/workflows/offers_app_unit_coverage.yml
+  pull_request:
+    branches:
+      - main
+    paths:
+      - offers_app/**
+      - .github/workflows/offers_app_unit_coverage.yml
+
+jobs:
+  offers_app_coverage:
+    runs-on: ubuntu-latest
+    name: Validate offers_app unit coverage
+
+    defaults:
+      run:
+        working-directory: offers_app
+
+    env:
+      # Por si algo en src/session.py / config.py exige estas vars
+      DB_USER: test_user
+      DB_PASSWORD: test_password
+      DB_HOST: localhost
+      DB_PORT: "5432"
+      DB_NAME: test_db
+      PYTHONPATH: src
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install pipenv
+        run: python -m pip install --upgrade pip pipenv
+
+      - name: Install dependencies
+        run: pipenv install --dev
+
+      - name: Run unit tests with coverage
+        run: pipenv run python -m pytest tests/ --cov=src --cov-report=term-missing --cov-fail-under=70

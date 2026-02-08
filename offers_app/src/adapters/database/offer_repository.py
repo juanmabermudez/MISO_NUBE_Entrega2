@@ -1,8 +1,8 @@
 import uuid
 from sqlalchemy import func
 
-from domain.models.offer import Offer as DomainOffer
-from models.offer import Offer as DbOffer
+from ...domain.models.offer import Offer as DomainOffer
+from ...models.offer import Offer as DbOffer
 
 
 class OfferRepository:

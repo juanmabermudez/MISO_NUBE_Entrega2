@@ -1,5 +1,5 @@
 import uuid
-from errors.errors import InvalidUUIDError, OfferNotFoundError
+from ..errors.errors import InvalidUUIDError, OfferNotFoundError
 
 class DeleteOffer:
     def __init__(self, repository):
