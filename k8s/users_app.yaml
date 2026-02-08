@@ -16,8 +16,8 @@ spec:
     spec:
       containers:
       - name: users-app
-        image: users_app:latest
-        imagePullPolicy: IfNotPresent
+        image: users-app:latest
+        imagePullPolicy: Never
         ports:
         - containerPort: 3001
         env:
