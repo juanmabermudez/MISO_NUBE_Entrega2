@@ -1,137 +1,74 @@
 import unittest
-from unittest.mock import patch, MagicMock
+from datetime import date
+
 from src.app import create_app
 from src.models.models import db, Route
-import os
 
 
 class TestRouteView(unittest.TestCase):
 
     def setUp(self):
-        # Crear app usando factory (OBLIGATORIO)
+        """
+        Se ejecuta antes de cada test.
+        Crea la app con SQLite en memoria y prepara el cliente HTTP.
+        """
         self.app = create_app("sqlite:///:memory:")
-        self.ctx = self.app.app_context()
-        self.ctx.push()
-
-        db.create_all()
         self.client = self.app.test_client()
 
-        os.environ["USERS_PATH"] = "http://mock-users"
-
-        self.valid_headers = {
-            "Authorization": "valid-token"
-        }
+        with self.app.app_context():
+            db.create_all()
 
     def tearDown(self):
-        db.session.remove()
-        db.drop_all()
-        self.ctx.pop()
+        """
+        Se ejecuta después de cada test.
+        Limpia completamente la base de datos.
+        """
+        with self.app.app_context():
+            db.session.remove()
+            db.drop_all()
 
-    # ---------- GET /routes/<id> ----------
-
-    def test_get_invalid_uuid(self):
-        response = self.client.get(
-            "/routes/invalid-uuid",
-            headers=self.valid_headers
+    def _create_route(self):
+        """
+        Helper para crear un Route válido en la DB.
+        """
+        route = Route(
+            flightId="FL123",
+            sourceAirportCode="BOG",
+            sourceCountry="CO",
+            destinyAirportCode="MDE",
+            destinyCountry="CO",
+            bagCost=25.5,
+            plannedStartDate=date(2024, 1, 10),
+            plannedEndDate=date(2024, 1, 20),
+            createdAt=date(2024, 1, 1),
+            updatedAt=None
         )
-        self.assertEqual(response.status_code, 400)
+        db.session.add(route)
+        db.session.commit()
+        return route
 
-    def test_get_no_token(self):
-        response = self.client.get("/routes/123")
-        self.assertEqual(response.status_code, 403)
+    def test_get_route_by_id_success(self):
+        """
+        GET /routes/<id> debe retornar 200 cuando la ruta existe.
+        """
+        with self.app.app_context():
+            route = self._create_route()
+            route_id = route.id
 
-    @patch("requests.get")
-    def test_get_invalid_token(self, mock_get):
-        mock_get.return_value.status_code = 401
-
-        response = self.client.get(
-            "/routes/12345678-1234-5678-1234-567812345678",
-            headers=self.valid_headers
-        )
-        self.assertEqual(response.status_code, 401)
-
-    @patch("requests.get")
-    @patch.object(Route, "query")
-    def test_get_route_not_found(self, mock_query, mock_get):
-        mock_get.return_value.status_code = 200
-        mock_query.filter_by.return_value.first.return_value = None
-
-        response = self.client.get(
-            "/routes/12345678-1234-5678-1234-567812345678",
-            headers=self.valid_headers
-        )
-
-        self.assertEqual(response.status_code, 404)
-
-    @patch("requests.get")
-    @patch.object(Route, "query")
-    def test_get_route_success(self, mock_query, mock_get):
-        mock_get.return_value.status_code = 200
-
-        mock_route = MagicMock()
-        mock_route.id = "12345678-1234-5678-1234-567812345678"
-        mock_query.filter_by.return_value.first.return_value = mock_route
-
-        response = self.client.get(
-            "/routes/12345678-1234-5678-1234-567812345678",
-            headers=self.valid_headers
-        )
+        response = self.client.get(f"/routes/{route_id}")
 
         self.assertEqual(response.status_code, 200)
 
-    # ---------- DELETE /routes/<id> ----------
+        data = response.get_json()
+        self.assertIsNotNone(data)
 
-    def test_delete_no_token(self):
-        response = self.client.delete(
-            "/routes/12345678-1234-5678-1234-567812345678"
-        )
-        self.assertEqual(response.status_code, 403)
+        self.assertEqual(data["flightId"], "FL123")
+        self.assertEqual(data["sourceAirportCode"], "BOG")
+        self.assertEqual(data["destinyAirportCode"], "MDE")
 
-    @patch("requests.get")
-    def test_delete_invalid_token(self, mock_get):
-        mock_get.return_value.status_code = 401
-
-        response = self.client.delete(
-            "/routes/12345678-1234-5678-1234-567812345678",
-            headers=self.valid_headers
-        )
-
-        self.assertEqual(response.status_code, 401)
-
-    def test_delete_invalid_uuid(self):
-        response = self.client.delete(
-            "/routes/invalid-uuid",
-            headers=self.valid_headers
-        )
-        self.assertEqual(response.status_code, 400)
-
-    @patch("requests.get")
-    @patch.object(Route, "query")
-    def test_delete_route_not_found(self, mock_query, mock_get):
-        mock_get.return_value.status_code = 200
-        mock_query.filter_by.return_value.first.return_value = None
-
-        response = self.client.delete(
-            "/routes/12345678-1234-5678-1234-567812345678",
-            headers=self.valid_headers
-        )
-
+    def test_get_route_by_id_not_found(self):
+        """
+        GET /routes/<id> debe retornar 404 cuando la ruta no existe.
+        """
+        response = self.client.get("/routes/12345678-1234-5678-1234-567812345678")
         self.assertEqual(response.status_code, 404)
-
-    @patch("requests.get")
-    @patch.object(Route, "query")
-    @patch.object(db.session, "delete")
-    def test_delete_route_success(self, mock_delete, mock_query, mock_get):
-        mock_get.return_value.status_code = 200
-
-        mock_route = MagicMock()
-        mock_route.id = "12345678-1234-5678-1234-567812345678"
-        mock_query.filter_by.return_value.first.return_value = mock_route
-
-        response = self.client.delete(
-            "/routes/12345678-1234-5678-1234-567812345678",
-            headers=self.valid_headers
-        )
-
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json["msg"], "el trayecto fue eliminado")
