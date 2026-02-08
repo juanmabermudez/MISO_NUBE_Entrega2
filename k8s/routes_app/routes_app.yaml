@@ -1,3 +1,18 @@
+<<<<<<< HEAD
+=======
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: routes-app-config
+  namespace: default
+data:
+  DB_USER: postgres
+  DB_PASSWORD: postgres
+  DB_HOST: routes-db-service
+  DB_PORT: "5432"
+  DB_NAME: routes_db
+---
+>>>>>>> 686eca938e01ee8576fec4d2eb6a296eed6016d5
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -14,15 +29,33 @@ spec:
         app: routes-app
     spec:
       containers:
+<<<<<<< HEAD
       - name: routes-app
         image: routes_app:latest
         imagePullPolicy: Never
         ports:
         - containerPort: 3003
+=======
+        - name: routes-app
+          image: routes-app:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 3002
+          envFrom:
+            - configMapRef:
+                name: routes-app-config
+          livenessProbe:
+            httpGet:
+              path: /routes/ping
+              port: 3002
+            initialDelaySeconds: 15
+            periodSeconds: 5
+>>>>>>> 686eca938e01ee8576fec4d2eb6a296eed6016d5
 ---
 apiVersion: v1
 kind: Service
 metadata:
+<<<<<<< HEAD
   name: routes-app
   namespace: default
 spec:
@@ -32,3 +65,50 @@ spec:
     targetPort: 3003
   selector:
     app: routes-app
+=======
+  name: routes-app-service
+  namespace: default
+spec:
+  type: NodePort
+  selector:
+    app: routes-app
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 3002
+      nodePort: 30002
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: routes-app-policy
+  namespace: default
+spec:
+  podSelector:
+    matchLabels:
+      app: routes-app
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    - from:
+       - namespaceSelector: {}
+      ports:
+      - protocol: TCP
+        port: 3002
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: routes-db
+      ports:
+      - protocol: TCP
+        port: 5432
+    - to:
+        - namespaceSelector: {}
+      ports:
+        - protocol: TCP
+          port: 53
+        - protocol: UDP
+          port: 53
+>>>>>>> 686eca938e01ee8576fec4d2eb6a296eed6016d5

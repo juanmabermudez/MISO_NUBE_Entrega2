@@ -1,12 +1,10 @@
-from routes_app.src.models.models import db, RouteSchema, Route
+from models.models import db, RouteSchema, Route
 import os
 import requests
 from flask_restful import Resource
 import uuid
 from flask import request
 from datetime import datetime
-
-
 
 
 route_schema = RouteSchema()
