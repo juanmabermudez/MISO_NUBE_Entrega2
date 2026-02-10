@@ -1,4 +1,4 @@
-from models.models import db, RouteSchema, Route
+from src.models.models import db, RouteSchema, Route
 import os
 import requests
 from flask_restful import Resource
@@ -44,21 +44,20 @@ def validate_token_exists(headers):
 class RouteView(Resource):
     def get(self, route_id):
 
-        try:
-            route_id = uuid.UUID(route_id)
-        except ValueError:
-            return "", 400
+        # Validar token
         if not validate_token_exists(request.headers):
             return "No hay token en la solicitud", 403
+
         if not validate_valid_token(request.headers):
             return "El token está vacío o vencido", 401
-        else:
-            # 404 porque el id de trayecto no existe
-            route = Route.query.filter_by(id=str(route_id)).first()
-            if not route:
-                return "", 404
-            #200 Encuentra trayecto con identificador
-            return route_schema.dump(route), 200
+
+        # Buscar por ID entero
+        route = Route.query.filter_by(id=route_id).first()
+
+        if not route:
+            return "", 404
+
+        return route_schema.dump(route), 200
     
     def delete(self, route_id):
         # 401 Token no valido o vencido
@@ -166,7 +165,7 @@ class CountView(Resource):
 
 
 class FlightView(Resource):
-    def get(self, flight_id):
+    def get(self, flight_id=None):
         if not validate_token_exists(request.headers):
             return "El token no es valido o esta vencido", 401
         if not validate_valid_token(request.headers):

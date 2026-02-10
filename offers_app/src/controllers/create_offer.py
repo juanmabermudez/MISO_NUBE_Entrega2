@@ -1,10 +1,10 @@
 import uuid
 from datetime import datetime
 
-from adapters.database.offer_repository import OfferRepository
-from domain.models.offer import Offer
-from errors.errors import IncompleteParams, InvalidBusinessRule, InvalidParam, InvalidUUIDError
-from models.offer import ALLOWED_SIZES
+from ..adapters.database.offer_repository import OfferRepository
+from ..domain.models.offer import Offer
+from ..errors.errors import IncompleteParams, InvalidBusinessRule, InvalidParam, InvalidUUIDError
+from ..models.offer import ALLOWED_SIZES
 
 
 class CreateOffer:

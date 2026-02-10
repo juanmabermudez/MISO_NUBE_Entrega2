@@ -1,6 +1,6 @@
 import uuid
-from adapters.database.offer_repository import OfferRepository
-from errors.errors import InvalidUUIDError, OfferNotFoundError
+from ..adapters.database.offer_repository import OfferRepository
+from ..errors.errors import InvalidUUIDError, OfferNotFoundError
 
 
 class GetOffer:

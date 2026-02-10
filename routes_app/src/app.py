@@ -1,9 +1,9 @@
 from flask_restful import Api
 from sqlalchemy import DDL
-from models.models import db
-from views.route import RoutesView, RouteView, CountView, FlightView
-from views.ping import PingView
-from views.db_reset import DBResetView
+from src.models.models import db
+from src.views.route import RoutesView, RouteView, CountView, FlightView
+from src.views.ping import PingView
+from src.views.db_reset import DBResetView
 from flask import Flask
 import logging
 import os
@@ -35,7 +35,7 @@ def create_app(db_dir=None):
     
     api = Api(app, prefix='/routes')
     api.add_resource(RoutesView,'')
-    api.add_resource(FlightView,'?flight=<string:flightId>') 
+    api.add_resource(FlightView, '/flight', '/flight/<string:flight_id>') 
     api.add_resource(RouteView, '/<string:route_id>')
     api.add_resource(CountView, '/count')
     api.add_resource(PingView, '/ping')
