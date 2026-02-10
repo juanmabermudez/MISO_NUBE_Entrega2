@@ -13,4 +13,8 @@ RUN  pip install --upgrade pip &&pip install --no-cache-dir -r requirements.txt
 # Copiar código (será sobrescrito en dev por el volumen)
 COPY . .
 
-EXPOSE 3002
+EXPOSE 3003
+ENV FLASK_APP=src/app.py
+ENV PYTHONPATH=src
+
+CMD ["flask", "run", "--host=0.0.0.0", "--port=3003"]

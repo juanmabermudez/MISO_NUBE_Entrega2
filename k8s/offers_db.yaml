@@ -55,7 +55,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: offers-db-service
+  name: offers-db
   namespace: default
 spec:
   type: ClusterIP

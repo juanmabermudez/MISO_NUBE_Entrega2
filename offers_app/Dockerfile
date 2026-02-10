@@ -11,9 +11,9 @@ RUN pip install --no-cache-dir pipenv && pipenv lock && pipenv install --system 
 
 COPY . .
 
-EXPOSE 3003
+EXPOSE 3002
 
 ENV FLASK_APP=src/main.py
 ENV PYTHONPATH=src
 
-CMD ["pipenv", "run", "flask", "run", "--host=0.0.0.0", "--port=3003"]
+CMD ["pipenv", "run", "flask", "run", "--host=0.0.0.0", "--port=3002"]

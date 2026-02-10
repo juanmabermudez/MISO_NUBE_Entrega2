@@ -57,7 +57,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: users-db-service
+  name: users-db
   labels:
     app: users-db
 spec:
@@ -68,22 +68,3 @@ spec:
     port: 5432
     targetPort: 5432
   type: ClusterIP
----
-apiVersion: networking.k8s.io/v1
-kind: NetworkPolicy
-metadata:
-  name: users-network
-spec:
-  podSelector:
-    matchLabels:
-      app: users-db
-  policyTypes:
-    - Ingress
-  ingress:
-    - from:
-        - podSelector:
-            matchLabels:
-              app: users-app
-      ports:
-        - protocol: TCP
-          port: 5432

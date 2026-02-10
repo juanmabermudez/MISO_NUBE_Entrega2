@@ -23,6 +23,8 @@ spec:
               value: postgres
             - name: POSTGRES_PASSWORD
               value: postgres
+            - name: POSTGRES_DB
+              value: routes_db
           volumeMounts:
             - name: routes-db-storage
               mountPath: /var/lib/postgresql/data
@@ -41,7 +43,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: routes-db-service
+  name: routes-db
   namespace: default
 spec:
   type: ClusterIP
