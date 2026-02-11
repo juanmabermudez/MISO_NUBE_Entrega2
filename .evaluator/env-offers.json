@@ -1,0 +1,14 @@
+{
+    "values":  [
+                   {
+                       "key":  "host",
+                       "value":  "192.168.49.2:32425"
+                   },
+                   {
+                       "key":  "SERVICE_URL",
+                       "value":  "http://192.168.49.2:32425"
+                   }
+               ],
+    "name":  "Minikube Environment",
+    "id":  "minikube-env"
+}

@@ -1,0 +1,22 @@
+﻿{
+    "values":  [
+                   {
+                       "key":  "OFFERS_PATH",
+                       "value":  "http://192.168.49.2:32425"
+                   },
+                   {
+                       "key":  "POSTS_PATH",
+                       "value":  "http://192.168.49.2:30283"
+                   },
+                   {
+                       "key":  "ROUTES_PATH",
+                       "value":  "http://192.168.49.2:32648"
+                   },
+                   {
+                       "key":  "USERS_PATH",
+                       "value":  "http://192.168.49.2:32750"
+                   }
+               ],
+    "name":  "Minikube K8s",
+    "id":  "minikube"
+}
