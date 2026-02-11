@@ -171,9 +171,9 @@ class CountView(Resource):
     def get(self):
 
         if not validate_token_exists(request.headers):
-            return {"msg": "El token no es valido o esta vencido"}, 401
-        if not validate_valid_token(request.headers):
             return {"msg": "No hay token en la solicitud"}, 403
+        if not validate_valid_token(request.headers):
+            return {"msg": "El token no es valido o esta vencido"}, 401
         
         count = Route.query.count()
         return {"count": count}, 200
