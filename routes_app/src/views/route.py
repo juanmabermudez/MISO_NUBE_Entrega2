@@ -174,7 +174,7 @@ class CountView(Resource):
 
 
 class FlightView(Resource):
-    def get(self):
+    def get(self, flight_id=None):
         if not validate_token_exists(request.headers):
             return "No hay token en la solicitud", 403
         if not validate_valid_token(request.headers):

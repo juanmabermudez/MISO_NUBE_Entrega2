@@ -1,8 +1,24 @@
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: routes-db-secret
+  namespace: default
+  labels:
+    app: routes-db
+type: Opaque
+stringData:
+  username: postgres
+  password: postgres
+  database: routes_db
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: routes-db
   namespace: default
+  labels:
+    app: routes-db
 spec:
   replicas: 1
   selector:
@@ -45,6 +61,8 @@ kind: Service
 metadata:
   name: routes-db-service
   namespace: default
+  labels:
+    app: routes-db
 spec:
   type: ClusterIP
   selector:

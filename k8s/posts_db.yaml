@@ -1,4 +1,17 @@
 apiVersion: v1
+kind: Secret
+metadata:
+  name: posts-db-secret
+  namespace: default
+  labels:
+    app: posts-db
+type: Opaque
+stringData:
+  username: postgres
+  password: postgres
+  database: posts_db
+---
+apiVersion: v1
 kind: PersistentVolume
 metadata:
   name: posts-db-pv
@@ -28,6 +41,8 @@ kind: ConfigMap
 metadata:
   name: posts-db-config
   namespace: default
+  labels:
+    app: posts-db
 data:
   POSTGRES_USER: postgres
   POSTGRES_PASSWORD: postgres
@@ -38,6 +53,8 @@ kind: Deployment
 metadata:
   name: posts-db
   namespace: default
+  labels:
+    app: posts-db
 spec:
   replicas: 1
   selector:
@@ -77,6 +94,8 @@ kind: Service
 metadata:
   name: posts-db-service
   namespace: default
+  labels:
+    app: posts-db
 spec:
   type: ClusterIP
   selector:
