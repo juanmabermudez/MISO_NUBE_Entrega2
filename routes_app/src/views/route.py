@@ -63,7 +63,7 @@ class RouteView(Resource):
         try:
             uuid.UUID(route_id)
         except ValueError:
-            return "", 400
+            return {"msg": "El ID debe ser un UUID válido"}, 400
 
         # Buscar por ID
         route = Route.query.filter_by(id=route_id).first()
@@ -83,7 +83,7 @@ class RouteView(Resource):
         try:
             route_id = uuid.UUID(route_id)
         except ValueError:
-            return "", 400
+            return {"msg": "El ID debe ser un UUID válido"}, 400
         
         route_id = str(route_id)
 
@@ -158,7 +158,7 @@ class RoutesView(Resource):
             flight_id = request.args["flight"]
             #400	En el caso que alguno de los campos de búsqueda no tenga el formato esperado.	N/A
             if not flight_id:
-                return "", 400
+                return {"msg": "El parámetro flight es requerido"}, 400
             else:
                 # 200	Listado de trayectos.	
                 return [route_schema.dump(rt) for rt in Route.query.filter_by(flightId=flight_id).all()], 200
