@@ -54,10 +54,10 @@ class RouteView(Resource):
 
         # Validar token
         if not validate_token_exists(request.headers):
-            return "No hay token en la solicitud", 403
+            return {"msg": "No hay token en la solicitud"}, 403
 
         if not validate_valid_token(request.headers):
-            return "El token está vacío o vencido", 401
+            return {"msg": "El token está vacío o vencido"}, 401
 
         # Validate UUID format
         try:
@@ -69,16 +69,16 @@ class RouteView(Resource):
         route = Route.query.filter_by(id=route_id).first()
 
         if not route:
-            return "", 404
+            return {"msg": "El trayecto no existe"}, 404
 
         return route_schema.dump(route), 200
     
     def delete(self, route_id):
         # 401 Token no valido o vencido
         if not validate_token_exists(request.headers):
-            return "No hay token existente en la solicitud", 403
+            return {"msg": "No hay token existente en la solicitud"}, 403
         if not validate_valid_token(request.headers):
-            return "No hay un token valido en la solicitud", 401
+            return {"msg": "No hay un token valido en la solicitud"}, 401
         
         try:
             route_id = uuid.UUID(route_id)
@@ -150,9 +150,9 @@ class RoutesView(Resource):
 
     def get(self):
         if not validate_token_exists(request.headers):
-            return "No hay token en la solicitud", 403
+            return {"msg": "No hay token en la solicitud"}, 403
         if not validate_valid_token(request.headers):
-            return "El token no es válido o está vencido", 401
+            return {"msg": "El token no es válido o está vencido"}, 401
         # return flightId routes
         if "flight" in request.args:
             flight_id = request.args["flight"]
@@ -171,9 +171,9 @@ class CountView(Resource):
     def get(self):
 
         if not validate_token_exists(request.headers):
-            return "El token no es valido o esta vencido", 401
+            return {"msg": "El token no es valido o esta vencido"}, 401
         if not validate_valid_token(request.headers):
-            return "No hay token en la solicitud", 403
+            return {"msg": "No hay token en la solicitud"}, 403
         
         count = Route.query.count()
         return {"count": count}, 200
@@ -182,9 +182,9 @@ class CountView(Resource):
 class FlightView(Resource):
     def get(self, flight_id=None):
         if not validate_token_exists(request.headers):
-            return "No hay token en la solicitud", 403
+            return {"msg": "No hay token en la solicitud"}, 403
         if not validate_valid_token(request.headers):
-            return "El token no es válido o está vencido", 401
+            return {"msg": "El token no es válido o está vencido"}, 401
         
         if flight_id is None:
             routes = Route.query.all()
@@ -192,6 +192,6 @@ class FlightView(Resource):
             routes = Route.query.filter_by(flightId=flight_id).all()
 
         if not routes:
-            return "", 404
+            return {"msg": "No hay rutas disponibles"}, 404
         
         return [route_schema.dump(rt) for rt in routes], 200
