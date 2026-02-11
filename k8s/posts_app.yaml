@@ -9,6 +9,7 @@ data:
   DB_HOST: posts-db-service
   DB_PORT: "5432"
   DB_NAME: posts_db
+  DATABASE_URL: "postgresql+psycopg2://postgres:postgres@posts-db-service:5432/posts_db"
 ---
 apiVersion: apps/v1
 kind: Deployment
