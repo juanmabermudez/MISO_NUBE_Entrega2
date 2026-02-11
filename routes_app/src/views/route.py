@@ -59,7 +59,13 @@ class RouteView(Resource):
         if not validate_valid_token(request.headers):
             return "El token está vacío o vencido", 401
 
-        # Buscar por ID entero
+        # Validate UUID format
+        try:
+            uuid.UUID(route_id)
+        except ValueError:
+            return "", 400
+
+        # Buscar por ID
         route = Route.query.filter_by(id=route_id).first()
 
         if not route:
@@ -106,28 +112,28 @@ class RoutesView(Resource):
         201	En el caso que el trayecto se haya creado con éxito.
         """
         if not validate_token_exists(request.headers):
-            return "No existe el token de la solicitud", 403
+            return {"msg": "No existe el token de la solicitud"}, 403
         if not validate_valid_token(request.headers):
-            return "El token expiro o no es valido", 401
+            return {"msg": "El token expiro o no es valido"}, 401
         
         #Validar request.json
         required_fields = ["flightId", "sourceAirportCode", "sourceCountry", "destinyAirportCode", "destinyCountry", "bagCost", "plannedStartDate", "plannedEndDate"]
 
         if not all(field in request.json for field in required_fields):
-            return "", 400
+            return {"msg": "Campos requeridos faltantes"}, 400
         #Validar no exista el vuelo ya
         flight_id =  request.json["flightId"]
         if Route.query.filter_by(flightId= flight_id).first():
-            return "", 412
+            return {"msg": "El flightId ya existe"}, 412
         #Validar fechas
 
         try:
             plannedStartDate = datetime.strptime(request.json["plannedStartDate"], "%Y-%m-%dT%H:%M:%S.%fZ")
             plannedEndDate = datetime.strptime(request.json["plannedEndDate"], "%Y-%m-%dT%H:%M:%S.%fZ")
         except ValueError:
-            return {"msg":"Las fechas del trayecto no son validas"}, 412
+            return {"msg": "Las fechas del trayecto no son validas"}, 412
         if plannedStartDate > plannedEndDate or plannedStartDate < datetime.now():
-            return {"msg":"Las fechas del trayecto no son validas"}, 412
+            return {"msg": "Las fechas del trayecto no son validas"}, 412
         
         id = str(uuid.uuid4())
         created_at = datetime.now().isoformat()
