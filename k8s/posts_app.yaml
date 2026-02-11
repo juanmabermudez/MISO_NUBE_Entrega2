@@ -6,7 +6,7 @@ metadata:
 data:
   DB_USER: postgres
   DB_PASSWORD: postgres
-  DB_HOST: posts-db
+  DB_HOST: posts-db-service
   DB_PORT: "5432"
   DB_NAME: posts_db
 ---

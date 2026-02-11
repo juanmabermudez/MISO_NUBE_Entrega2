@@ -25,7 +25,7 @@ spec:
         - name: DB_PASSWORD
           value: test_password
         - name: DB_HOST
-          value: offers-db
+          value: offers-db-service
         - name: DB_PORT
           value: "5432"
         - name: DB_NAME

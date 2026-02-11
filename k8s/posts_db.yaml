@@ -75,7 +75,7 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: posts-db
+  name: posts-db-service
   namespace: default
 spec:
   type: ClusterIP
