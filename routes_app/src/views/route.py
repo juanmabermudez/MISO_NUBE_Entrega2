@@ -131,9 +131,9 @@ class RoutesView(Resource):
             plannedStartDate = datetime.strptime(request.json["plannedStartDate"], "%Y-%m-%dT%H:%M:%S.%fZ")
             plannedEndDate = datetime.strptime(request.json["plannedEndDate"], "%Y-%m-%dT%H:%M:%S.%fZ")
         except ValueError:
-            return {"msg": "Las fechas del trayecto no son validas"}, 412
+            return {"msg": "Las fechas del trayecto no son válidas"}, 412
         if plannedStartDate > plannedEndDate or plannedStartDate < datetime.now():
-            return {"msg": "Las fechas del trayecto no son validas"}, 412
+            return {"msg": "Las fechas del trayecto no son válidas"}, 412
         
         id = str(uuid.uuid4())
         created_at = datetime.now().isoformat()
