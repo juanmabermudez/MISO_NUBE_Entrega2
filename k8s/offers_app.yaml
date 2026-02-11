@@ -29,7 +29,7 @@ spec:
         - name: DB_PORT
           value: "5432"
         - name: DB_NAME
-          value: test_db
+          value: offers_db
         livenessProbe:
           httpGet:
             path: /offers/ping
