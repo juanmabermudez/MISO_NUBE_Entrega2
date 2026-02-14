@@ -1,0 +1,27 @@
+@startuml rf003_sequence
+!theme amiga
+title RF-003: Crear Publicación con Ruta
+
+participant User
+participant "API Gateway"
+participant "requirements_app"
+participant "posts_app"
+participant "routes_app"
+
+User -> "API Gateway": POST /rf003/posts\n(publication data)
+"API Gateway" -> "requirements_app": Forward request\n(Bearer token)
+
+"requirements_app" -> "routes_app": Validate route\n(check if exists/available)
+"routes_app" --> "requirements_app": Route validation result
+
+alt Route exists and valid
+    "requirements_app" -> "posts_app": Create post\n(with route_id)
+    "posts_app" --> "requirements_app": Post created (200 OK)
+    "requirements_app" --> "API Gateway": Success response (201 Created)
+    "API Gateway" --> User: Publication created
+else Route invalid or dates in past
+    "requirements_app" --> "API Gateway": Error response (400/412)
+    "API Gateway" --> User: Validation error
+end
+
+@enduml

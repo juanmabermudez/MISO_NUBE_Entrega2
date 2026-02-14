@@ -1,40 +1,53 @@
 @startuml posts_app_functional_view
 !theme amiga
-title Vista Funcional
+title Vista Funcional - Sistema Completo
 
 actor User
 
 legend left
   **Convenciones**
   <&person> Usuario
-  ⬡ Componente
-  <&arrow-right> Comunicación externa
-  ▭ Frame
+   Componente
+  <&arrow-right> Comunicaci�n HTTP
+   Modulo
 end legend
 
-package "env" {
-  component "users_app" as users
+package "Entrega 1: Core Services" {
+  component "users_app (Port 3000)" as users
   database "users_db" as users_db
 
-  component "posts_app" as posts
+  component "posts_app (Port 3001)" as posts
   database "posts_db" as posts_db
 
-  component "offers_app" as offers
+  component "offers_app (Port 3002)" as offers
   database "offers_db" as offers_db
 
-  component "routes_app" as routes
+  component "routes_app (Port 3003)" as routes
   database "routes_db" as routes_db
+}
+
+package "Entrega 2: Nueva Funcionalidad" {
+  component "requirements_app (Port 3007)" as requirements
+
+  component "scores_app (Port 3006)" as scores
+  database "scores_db" as scores_db
 }
 
 User --> users
 User --> posts
 User --> offers
 User --> routes
- 
+User --> requirements
+
+requirements --> posts
+requirements --> offers
+requirements --> routes
+requirements --> scores
 
 users --> users_db
 posts --> posts_db
 offers --> offers_db
 routes --> routes_db
+scores --> scores_db
 
 @enduml

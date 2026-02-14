@@ -1,0 +1,44 @@
+@startuml rf005_sequence
+!theme amiga
+title RF-005: Obtener Publicación con Ofertas Ordenadas por Score
+
+participant User
+participant "API Gateway"
+participant "requirements_app"
+participant "posts_app"
+participant "offers_app"
+participant "scores_app"
+
+User -> "API Gateway": GET /rf005/posts/{id}
+"API Gateway" -> "requirements_app": Forward request\n(Bearer token)
+
+"requirements_app" -> "posts_app": Get post details\n(verify ownership)
+"posts_app" --> "requirements_app": Post data
+
+alt Owner verified
+    "requirements_app" -> "offers_app": Get offers for post
+    "offers_app" --> "requirements_app": List of offers
+    
+    loop For each offer
+        "requirements_app" -> "scores_app": Get score\nGET /scores/offer/{id}/value
+        
+        alt Score available
+            "scores_app" --> "requirements_app": Score value
+        else Score unavailable
+            "scores_app" --> "requirements_app": null (resilient)
+        end
+    end
+    
+    note right of "requirements_app": Sort offers by score\n(descending, null at end)
+    
+    "requirements_app" -> "posts_app": Enrich with route data
+    "posts_app" --> "requirements_app": Complete publication data
+    
+    "requirements_app" --> "API Gateway": Publication with\nsorted offers (200 OK)
+    "API Gateway" --> User: Complete data\nwith scores
+else Not owner
+    "requirements_app" --> "API Gateway": Unauthorized (401)
+    "API Gateway" --> User: Access denied
+end
+
+@enduml
