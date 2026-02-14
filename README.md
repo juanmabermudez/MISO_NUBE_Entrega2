@@ -46,3 +46,76 @@ Cada aplicación debe seguir las siguientes reglas:
 4. El nombre y tag de cada imagen deben ser agregadas en el archivo `config.yaml` y deben corresponder a los mismos que se usan en la configuración de despliegue de k8s. Si la configuración de este archivo no es correcta, su evaluación fallará y la nota será de cero.
 
 Lo invitamos a revisar el archivo `README.md` de la carpeta [pets](./pets_app/) donde encontrará la documentación para utilizar ese proyecto en `Python` como su ejemplo.
+## Entrega 2: Nuevos Servicios
+
+Se han implementado dos nuevos servicios para satisfacer los requisitos funcionales RF-003, RF-004 y RF-005:
+
+### scores_app (Puerto 3006)
+Servicio para calcular la utilidad/score de las ofertas basado en sus características:
+- **Requisitos**: 
+  - Calcular puntos/utilidad de ofertas usando: valor_oferta * 10 * multiplicador_tamaño - penalización_fragilidad
+  - Retornar null cuando el servicio no esté disponible (resilencia)
+- **Tecnología**: Flask, SQLAlchemy, PostgreSQL
+- **Endpoints**:
+  - `POST /scores/` - Crear score
+  - `GET /scores/offer/{id}` - Obtener score
+  - `GET /scores/offer/{id}/value` - Obtener valor de score (retorna null si no disponible)
+  - `GET /health` - Health check
+
+### requirements_app (Puerto 3007)
+Servicio orquestador que implementa los tres requisitos funcionales:
+- **Requisitos**:
+  - **RF-003**: Crear publicaciones con rutas asociadas
+  - **RF-004**: Crear ofertas en publicaciones con cálculo automático de scores
+  - **RF-005**: Obtener publicaciones con todas las ofertas ordenadas por score (descendente)
+- **Tecnología**: Flask, requests, python-dotenv
+- **Endpoints**:
+  - `POST /rf003/posts` - Crear publicación (RF-003)
+  - `POST /rf004/posts/{id}/offers` - Crear oferta (RF-004)
+  - `GET /rf005/posts/{id}` - Obtener publicación con scores (RF-005)
+  - `GET /health` - Health check
+- **Variables de Ambiente**:
+  - `POSTS_SERVICE_URL`: URL del servicio de posts
+  - `OFFERS_SERVICE_URL`: URL del servicio de ofertas
+  - `ROUTES_SERVICE_URL`: URL del servicio de rutas
+  - `SCORES_SERVICE_URL`: URL del servicio de scores
+  - `SERVICE_TIMEOUT`: Timeout para llamadas a otros servicios (default: 5 segundos)
+
+## Despliegue en Kubernetes
+
+### Construir imágenes Docker
+```bash
+# Scores app
+docker build -t scores-app:latest ./scores_app/
+
+# Requirements app
+docker build -t requirements-app:latest ./requirements_app/
+```
+
+### Desplegar en K8s
+```bash
+# Crear los deployments y services para scores y requirements
+kubectl apply -f k8s/scores_app.yaml
+kubectl apply -f k8s/requirements_app.yaml
+
+# Crear el ingress para encaminar todas las rutas
+kubectl apply -f k8s/ingress.yaml
+```
+
+### Verificar despliegues
+```bash
+kubectl get deployments
+kubectl get services
+kubectl get ingress
+```
+
+### Variables de Ambiente en K8s
+
+Las siguientes variables se configuran automáticamente en los manifiestos de K8s:
+
+**scores_app**:
+- `DB_USER`, `DB_PASSWORD`, `DB_HOST`, `DB_PORT`, `DB_NAME` - Configuración de la base de datos
+
+**requirements_app**:
+- Direcciones de servicios: `{POSTS|OFFERS|ROUTES|SCORES}_SERVICE_URL`
+- Configuradas con service discovery interna de K8s

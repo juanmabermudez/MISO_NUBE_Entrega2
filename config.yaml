@@ -34,4 +34,22 @@ routes_app:
   image_name: routes-app
   image_tag: latest
   authors:
-    - df.cruza
+    - df.cruzascores_app:
+  folder: scores_app
+  image_name: scores-app
+  image_tag: latest
+  requirements:
+    - Calculate offer utility/score based on characteristics
+    - Return null scores for failures (resilience)
+  authors:
+    - jm.bermudezv1
+requirements_app:
+  folder: requirements_app
+  image_name: requirements-app
+  image_tag: latest
+  requirements:
+    - RF-003: Create publications with routes
+    - RF-004: Create offers with scores
+    - RF-005: Query publications with scores
+  authors:
+    - jm.bermudezv1

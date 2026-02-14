@@ -1,0 +1,38 @@
+@startuml rf004_sequence
+!theme amiga
+title RF-004: Crear Oferta en Publicación
+
+participant User
+participant "API Gateway"
+participant "requirements_app"
+participant "posts_app"
+participant "offers_app"
+participant "scores_app"
+
+User -> "API Gateway": POST /rf004/posts/{id}/offers\n(offer data)
+"API Gateway" -> "requirements_app": Forward request\n(Bearer token, offer data)
+
+"requirements_app" -> "posts_app": Validate post exists\n(and not expired)
+"posts_app" --> "requirements_app": Post validation result
+
+alt Post exists and valid
+    "requirements_app" -> "offers_app": Create offer
+    "offers_app" --> "requirements_app": Offer created (200 OK)
+    
+    "requirements_app" -> "scores_app": Calculate score\n(offer_value, size, fragile)
+    
+    alt Scores service available
+        "scores_app" --> "requirements_app": Score calculated (200 OK)
+    else Scores service unavailable
+        "scores_app" --> "requirements_app": Service error (timeout/500)
+        note right of "requirements_app": Log error but continue\n(resilient behavior)
+    end
+    
+    "requirements_app" --> "API Gateway": Success response (201 Created)
+    "API Gateway" --> User: Offer created\n(with or without score)
+else Post invalid/expired/user is owner
+    "requirements_app" --> "API Gateway": Error response (400/403/412)
+    "API Gateway" --> User: Validation error
+end
+
+@enduml
