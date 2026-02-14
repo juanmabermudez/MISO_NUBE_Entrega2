@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: requirements-app
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: requirements-app
+  template:
+    metadata:
+      labels:
+        app: requirements-app
+    spec:
+      containers:
+      - name: requirements-app
+        image: requirements-app:latest
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 3007
+        env:
+        - name: POSTS_SERVICE_URL
+          value: "http://posts-app-service:3001"
+        - name: OFFERS_SERVICE_URL
+          value: "http://offers-app-service:3002"
+        - name: ROUTES_SERVICE_URL
+          value: "http://routes-app-service:3003"
+        - name: USERS_SERVICE_URL
+          value: "http://users-app-service:3000"
+        - name: SCORES_SERVICE_URL
+          value: "http://scores-app-service:3006"
+        - name: SERVICE_TIMEOUT
+          value: "5"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 3007
+          initialDelaySeconds: 15
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3007
+          initialDelaySeconds: 10
+          periodSeconds: 5
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: requirements-app-service
+  namespace: default
+spec:
+  type: ClusterIP
+  ports:
+  - port: 3007
+    targetPort: 3007
+  selector:
+    app: requirements-app
